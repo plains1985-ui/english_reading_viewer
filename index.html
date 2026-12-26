@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>英文読解 解説ビューア（iPad指タップ対応）</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #cbd5e1;
+    --s-color: #1d4ed8;
+    --s-bg: #dbeafe;
+    --v-color: #dc2626;
+    --v-bg: #fee2e2;
+    --o-color: #059669;
+    --o-bg: #d1fae5;
+    --c-color: #d97706;
+    --c-bg: #fef3c7;
+    --m-color: #475569;
+    --m-bg: #e2e8f0;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding-bottom: 60px;
+  }
+  header {
+    background: #0f172a;
+    color: #fff;
+    padding: 12px 18px;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.15);
+  }
+  .header-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  header h1 {
+    font-size: 1rem;
+    font-weight: 800;
+  }
+  .mode-switch {
+    display: flex;
+    background: #1e293b;
+    border-radius: 10px;
+    padding: 3px;
+    gap: 3px;
+  }
+  .mode-btn {
+    border: none;
+    background: transparent;
+    color: #cbd5e1;
+    padding: 7px 14px;
+    border-radius: 7px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .mode-btn.active {
+    background: #3b82f6;
+    color: #fff;
+  }
+
+  .container {
+    max-width: 1000px;
+    margin: 18px auto;
+    padding: 0 14px;
+  }
+
+  /* ツールバー（モード②：手動色分け用） */
+  .palette-bar {
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    position: sticky;
+    top: 60px;
+    z-index: 20;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+  }
+  .palette-label {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--muted);
+  }
+  .palette-btns {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .pal-btn {
+    border: 2px solid transparent;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.1s;
+  }
+  .pal-btn:active { transform: scale(0.95); }
+  .pal-btn.selected { border-color: #0f172a; box-shadow: 0 0 0 2px rgba(15,23,42,0.15); }
+  .pal-s { background: var(--s-bg); color: var(--s-color); }
+  .pal-v { background: var(--v-bg); color: var(--v-color); }
+  .pal-o { background: var(--o-bg); color: var(--o-color); }
+  .pal-c { background: var(--c-bg); color: var(--c-color); }
+  .pal-m { background: var(--m-bg); color: var(--m-color); }
+  .pal-clear { background: #f8fafc; color: #334155; border: 1px solid #cbd5e1; }
+
+  /* 問題カード */
+  .q-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  }
+  .q-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .q-num {
+    background: #0f172a;
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .q-tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #475569;
+    background: #f1f5f9;
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+
+  /* 英文表示エリア */
+  .sentence-area {
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 1.45rem;
+    font-weight: 700;
+    line-height: 2.3;
+    word-spacing: 0.12em;
+    padding: 14px 16px;
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 12px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 600px) {
+    .sentence-area { font-size: 1.2rem; line-height: 2.1; }
+  }
+
+  /* 単語・チャンク共通 */
+  .word {
+    display: inline-block;
+    padding: 0 4px;
+    margin: 2px 1px;
+    border-radius: 6px;
+    cursor: pointer;
+    position: relative;
+    transition: background 0.15s, color 0.15s;
+    user-select: none;
+  }
+  .manual-mode .word:hover {
+    background: #e2e8f0;
+  }
+
+  /* 役割カラー */
+  .role-S { background: var(--s-bg) !important; color: var(--s-color) !important; }
+  .role-V { background: var(--v-bg) !important; color: var(--v-color) !important; }
+  .role-O { background: var(--o-bg) !important; color: var(--o-color) !important; }
+  .role-C { background: var(--c-bg) !important; color: var(--c-color) !important; }
+  .role-M { background: var(--m-bg) !important; color: var(--m-color) !important; }
+
+  /* 上付きラベル（S / V / O / C / M） */
+  .role-S::after, .role-V::after, .role-O::after, .role-C::after, .role-M::after {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.65rem;
+    font-weight: 900;
+    line-height: 1;
+    padding: 1px 4px;
+    border-radius: 4px;
+  }
+  .role-S::after { content: "S"; color: var(--s-color); background: #fff; border: 1px solid var(--s-color); }
+  .role-V::after { content: "V"; color: var(--v-color); background: #fff; border: 1px solid var(--v-color); }
+  .role-O::after { content: "O"; color: var(--o-color); background: #fff; border: 1px solid var(--o-color); }
+  .role-C::after { content: "C"; color: var(--c-color); background: #fff; border: 1px solid var(--c-color); }
+  .role-M::after { content: "M"; color: var(--m-color); background: #fff; border: 1px solid var(--m-color); }
+
+  /* ステップ表示用スラッシュ＆カッコ */
+  .slash-mark {
+    color: #94a3b8;
+    font-weight: 900;
+    margin: 0 4px;
+  }
+  .bracket {
+    color: #475569;
+    font-weight: 900;
+    padding: 0 1px;
+  }
+
+  /* ステップボタン（モード①用） */
+  .step-controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .step-btn {
+    border: 1.5px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    padding: 9px 14px;
+    border-radius: 9px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+  .step-btn:hover { background: #f1f5f9; }
+  .step-btn.on {
+    background: #0f172a;
+    color: #fff;
+    border-color: #0f172a;
+  }
+  .step-btn.primary {
+    background: #2563eb;
+    color: #fff;
+    border-color: #2563eb;
+  }
+
+  /* 和訳＆解説ボックス */
+  .info-box {
+    border-radius: 10px;
+    padding: 12px 15px;
+    margin-top: 8px;
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+  .box-slash {
+    background: #f8fafc;
+    border-left: 4px solid #64748b;
+    color: #334155;
+  }
+  .box-trans {
+    background: #eff6ff;
+    border-left: 4px solid #2563eb;
+    color: #1e3a8a;
+  }
+  .box-point {
+    background: #fffbeb;
+    border-left: 4px solid #d97706;
+    color: #78350f;
+    font-size: 0.85rem;
+  }
+  .box-lbl {
+    font-size: 0.72rem;
+    font-weight: 800;
+    opacity: 0.85;
+    margin-bottom: 2px;
+  }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <h1>📖 英文読解 解説ビューア（指タップ対応）</h1>
+    <div class="mode-switch">
+      <button id="btnModeStep" class="mode-btn active" onclick="setMode('step')">① ステップ解説モード</button>
+      <button id="btnModeManual" class="mode-btn" onclick="setMode('manual')">② 指タップ色分けモード</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <!-- モード②用カラーパレット -->
+  <div id="paletteBar" class="palette-bar hidden">
+    <span class="palette-label">🎨 色を選んで単語をタップ：</span>
+    <div class="palette-btns">
+      <button class="pal-btn pal-s selected" onclick="selectBrush('S', this)">S（主語）</button>
+      <button class="pal-btn pal-v" onclick="selectBrush('V', this)">V（動詞）</button>
+      <button class="pal-btn pal-o" onclick="selectBrush('O', this)">O（目的語）</button>
+      <button class="pal-btn pal-c" onclick="selectBrush('C', this)">C（補語）</button>
+      <button class="pal-btn pal-m" onclick="selectBrush('M', this)">M（修飾）</button>
+      <button class="pal-btn pal-clear" onclick="selectBrush('NONE', this)">消しゴム</button>
+    </div>
+  </div>
+
+  <div id="cardsContainer"></div>
+</div>
+
+<script>
+  // ===== 英文データ（サンプル2問） =====
+  const SENTENCES = [
+    {
+      id: "Q1",
+      tag: "関係代名詞 who",
+      tokens: [
+        { text: "It", role: "S" },
+        { text: "may", role: "V" },
+        { text: "be", role: "V" },
+        { text: "the", role: "C" },
+        { text: "last", role: "C" },
+        { text: "game", role: "C" },
+        { text: "/", isSlash: true },
+        { text: "(", isBracket: true },
+        { text: "for", role: "M" },
+        { text: "the", role: "M" },
+        { text: "three", role: "M" },
+        { text: "students", role: "M" },
+        { text: ")", isBracket: true },
+        { text: "/", isSlash: true },
+        { text: "[", isBracket: true },
+        { text: "who", role: "M" },
+        { text: "are", role: "M" },
+        { text: "in", role: "M" },
+        { text: "the", role: "M" },
+        { text: "third", role: "M" },
+        { text: "grade.", role: "M" },
+        { text: "]", isBracket: true }
+      ],
+      slashTrans: "それは最後の試合かもしれない ／ 3人の生徒にとって ／ （その生徒たちは）3年生である。",
+      fullTrans: "それは、3年生であるその3人の生徒にとって、最後の試合になるかもしれない。",
+      point: "骨組みは「It (S) may be (V) the last game (C)」。for以下と who以下（前の students を説明）はどちらも飾りのカタマリ。"
+    },
+    {
+      id: "Q2",
+      tag: "時制・時間表現",
+      tokens: [
+        { text: "Jim", role: "S" },
+        { text: "will", role: "V" },
+        { text: "eat", role: "V" },
+        { text: "sushi", role: "O" },
+        { text: "/", isSlash: true },
+        { text: "(", isBracket: true },
+        { text: "tomorrow.", role: "M" },
+        { text: ")", isBracket: true }
+      ],
+      slashTrans: "ジムは食べる予定だ ／ お寿司を ／ 明日。",
+      fullTrans: "ジムは明日、お寿司を食べる予定です。",
+      point: "tomorrow（明日）という未来の目印があるので、V は「will + 動詞の原形（eat）」のセットにする。"
+    }
+  ];
+
+  let currentMode = "step"; // "step" or "manual"
+  let currentBrush = "S";
+  // 各問のステップ状態 { showSlash, showColor, showTrans }
+  const stepStates = {};
+  // 手動モードで生徒・講師が塗った色 { "Q1_0": "S", ... }
+  const manualMarks = {};
+
+  SENTENCES.forEach(s => {
+    stepStates[s.id] = { showSlash: false, showColor: false, showTrans: false };
+  });
+
+  function setMode(mode) {
+    currentMode = mode;
+    document.getElementById("btnModeStep").classList.toggle("active", mode === "step");
+    document.getElementById("btnModeManual").classList.toggle("active", mode === "manual");
+    document.getElementById("paletteBar").classList.toggle("hidden", mode !== "manual");
+    render();
+  }
+
+  function selectBrush(role, btnEl) {
+    currentBrush = role;
+    document.querySelectorAll(".pal-btn").forEach(b => b.classList.remove("selected"));
+    btnEl.classList.add("selected");
+  }
+
+  function toggleStep(id, key) {
+    stepStates[id][key] = !stepStates[id][key];
+    render();
+  }
+
+  function revealAll(id) {
+    stepStates[id] = { showSlash: true, showColor: true, showTrans: true };
+    render();
+  }
+
+  function resetCard(id) {
+    if (currentMode === "step") {
+      stepStates[id] = { showSlash: false, showColor: false, showTrans: false };
+    } else {
+      Object.keys(manualMarks).forEach(k => {
+        if (k.startsWith(id + "_")) delete manualMarks[k];
+      });
+    }
+    render();
+  }
+
+  function onWordClick(qId, tIdx) {
+    if (currentMode !== "manual") return;
+    const key = `${qId}_${tIdx}`;
+    if (currentBrush === "NONE" || manualMarks[key] === currentBrush) {
+      delete manualMarks[key];
+    } else {
+      manualMarks[key] = currentBrush;
+    }
+    render();
+  }
+
+  function render() {
+    const container = document.getElementById("cardsContainer");
+    container.innerHTML = SENTENCES.map(s => {
+      const st = stepStates[s.id];
+
+      const tokensHtml = s.tokens.map((tk, idx) => {
+        if (tk.isSlash) {
+          if (currentMode === "step" && st.showSlash) {
+            return `<span class="slash-mark">/</span>`;
+          }
+          return "";
+        }
+        if (tk.isBracket) {
+          if (currentMode === "step" && st.showSlash) {
+            return `<span class="bracket">${tk.text}</span>`;
+          }
+          return "";
+        }
+        let roleClass = "";
+        if (currentMode === "step" && st.showColor && tk.role) {
+          roleClass = `role-${tk.role}`;
+        } else if (currentMode === "manual") {
+          const m = manualMarks[`${s.id}_${idx}`];
+          if (m) roleClass = `role-${m}`;
+        }
+        return `<span class="word ${roleClass}" onclick="onWordClick('${s.id}', ${idx})">${tk.text}</span>`;
+      }).join(" ");
+
+      const stepControlsHtml = currentMode === "step" ? `
+        <div class="step-controls">
+          <button class="step-btn ${st.showSlash ? "on" : ""}" onclick="toggleStep('${s.id}', 'showSlash')">1. 区切り / カッコ</button>
+          <button class="step-btn ${st.showColor ? "on" : ""}" onclick="toggleStep('${s.id}', 'showColor')">2. SVOC 色分け</button>
+          <button class="step-btn ${st.showTrans ? "on" : ""}" onclick="toggleStep('${s.id}', 'showTrans')">3. 直訳・和訳・解説</button>
+          <button class="step-btn primary" onclick="revealAll('${s.id}')">全部表示</button>
+          <button class="step-btn" onclick="resetCard('${s.id}')">戻す</button>
+        </div>
+      ` : `
+        <div class="step-controls">
+          <button class="step-btn ${st.showTrans ? "on" : ""}" onclick="toggleStep('${s.id}', 'showTrans')">答え・和訳を見る</button>
+          <button class="step-btn" onclick="resetCard('${s.id}')">色分けを全部消す</button>
+        </div>
+      `;
+
+      const infoHtml = `
+        ${(currentMode === "step" && st.showSlash) ? `
+          <div class="info-box box-slash">
+            <div class="box-lbl">直訳（左からそのまま）</div>
+            <div>${s.slashTrans}</div>
+          </div>
+        ` : ""}
+        ${st.showTrans ? `
+          <div class="info-box box-trans">
+            <div class="box-lbl">自然な和訳</div>
+            <div><strong>${s.fullTrans}</strong></div>
+          </div>
+          <div class="info-box box-point">
+            <div class="box-lbl">💡 ポイント</div>
+            <div>${s.point}</div>
+          </div>
+        ` : ""}
+      `;
+
+      return `
+        <div class="q-card ${currentMode === "manual" ? "manual-mode" : ""}">
+          <div class="q-head">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="q-num">${s.id}</span>
+              <span class="q-tag">${s.tag}</span>
+            </div>
+          </div>
+          <div class="sentence-area">${tokensHtml}</div>
+          ${stepControlsHtml}
+          ${infoHtml}
+        </div>
+      `;
+    }).join("");
+  }
+
+  render();
+</script>
+</body>
+</html>
