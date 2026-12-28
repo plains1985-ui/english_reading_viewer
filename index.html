@@ -2,645 +2,208 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>英文読解 解説ビューア v3（オリジナル例文・2タブ対応）</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="英文読解アプリ">
+<title>英文読解アプリ v10.0（英文法確認マップG01〜G25完全準拠）</title>
 <style>
   :root {
-    --bg: #f1f5f9;
-    --card: #ffffff;
-    --text: #0f172a;
-    --muted: #64748b;
-    --border: #cbd5e1;
+    --bg: #f1f5f9; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #cbd5e1;
     --primary: #2563eb;
-    --s-color: #1d4ed8;
-    --s-bg: #dbeafe;
-    --v-color: #dc2626;
-    --v-bg: #fee2e2;
-    --o-color: #059669;
-    --o-bg: #d1fae5;
-    --c-color: #d97706;
-    --c-bg: #fef3c7;
-    --m-color: #475569;
-    --m-bg: #e2e8f0;
-    --std-bg: #ecfdf5;
-    --std-text: #065f46;
-    --std-border: #a7f3d0;
-    --adv-bg: #fef2f2;
-    --adv-text: #991b1b;
-    --adv-border: #fecaca;
+    --s-color: #1d4ed8; --s-bg: #dbeafe;
+    --v-color: #dc2626; --v-bg: #fee2e2;
+    --o-color: #059669; --o-bg: #d1fae5;
+    --c-color: #d97706; --c-bg: #fef3c7;
+    --m-color: #475569; --m-bg: #e2e8f0;
+    --conj-color: #7c3aed; --conj-bg: #ede9fe;
+    --prep-color: #be185d; --prep-bg: #fce7f3;
+    --pron-color: #0e7490; --pron-bg: #cffafe;
+    --part-color: #ea580c; --part-bg: #ffedd5;
+    --star-color: #a16207; --star-bg: #fef9c3;
+    --ok-bg: #ecfdf5; --ok-color: #059669; --ok-border: #a7f3d0;
+    --warn-bg: #fffbeb; --warn-color: #d97706; --warn-border: #fde68a;
+    --ask-bg: #fef2f2; --ask-color: #dc2626; --ask-border: #fecaca;
+    --std-bg: #ecfdf5; --std-text: #065f46; --std-border: #a7f3d0;
+    --adv-bg: #fef2f2; --adv-text: #991b1b; --adv-border: #fecaca;
   }
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    -webkit-tap-highlight-color: transparent;
-  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.5;
-    padding-bottom: 80px;
+    background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 90px;
   }
-
-  /* ===== ヘッダー ===== */
   header {
-    background: #0f172a;
-    color: #fff;
-    padding: 12px 16px;
-    position: sticky;
-    top: 0;
-    z-index: 40;
+    background: #0f172a; color: #fff; padding: 12px 16px; position: sticky; top: 0; z-index: 40;
     box-shadow: 0 2px 10px rgba(15, 23, 42, 0.18);
   }
-  .header-inner {
-    max-width: 1080px;
-    margin: 0 auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-  header h1 {
-    font-size: 1rem;
-    font-weight: 800;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .ver-badge {
-    font-size: 0.68rem;
-    background: #3b82f6;
-    color: #fff;
-    padding: 2px 7px;
-    border-radius: 999px;
-    font-weight: 800;
-  }
-  .header-right {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .mode-switch {
-    display: flex;
-    background: #1e293b;
-    border-radius: 10px;
-    padding: 3px;
-    gap: 3px;
-  }
-  .mode-btn {
-    border: none;
-    background: transparent;
-    color: #cbd5e1;
-    padding: 6px 12px;
-    border-radius: 7px;
-    font-size: 0.78rem;
-    font-weight: 800;
-    cursor: pointer;
-    transition: all 0.15s;
-  }
-  .mode-btn.active {
-    background: #3b82f6;
-    color: #fff;
-  }
-  .import-open-btn {
-    border: 1.5px solid #10b981;
-    background: #059669;
-    color: #fff;
-    padding: 7px 13px;
-    border-radius: 8px;
-    font-size: 0.78rem;
-    font-weight: 800;
-    cursor: pointer;
-  }
-  .import-open-btn:hover { opacity: 0.92; }
+  .header-inner { max-width: 1080px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  header h1 { font-size: 1rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+  .ver-badge { font-size: 0.68rem; background: #10b981; color: #fff; padding: 2px 7px; border-radius: 999px; font-weight: 800; }
+  .container { max-width: 1080px; margin: 16px auto; padding: 0 14px; }
 
-  /* ===== メインコンテナ ===== */
-  .container {
-    max-width: 1080px;
-    margin: 16px auto;
-    padding: 0 14px;
+  .mode-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+  @media (max-width: 640px) { .mode-tabs { grid-template-columns: 1fr; } }
+  .mode-tab {
+    border: 2px solid var(--border); background: #fff; color: #475569; padding: 12px 10px;
+    border-radius: 12px; font-size: 0.88rem; font-weight: 800; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
   }
+  .mode-tab.active { border-color: #0f172a; background: #0f172a; color: #fff; }
+  .tab-count { font-size: 0.7rem; background: #e2e8f0; color: #334155; padding: 1px 7px; border-radius: 999px; }
+  .mode-tab.active .tab-count { background: rgba(255,255,255,0.22); color: #fff; }
 
-  /* ===== 2タブ切替 ===== */
-  .main-tabs {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-bottom: 14px;
-  }
-  .tab-btn {
-    border: 2px solid var(--border);
-    background: #fff;
-    color: #475569;
-    padding: 12px 14px;
-    border-radius: 12px;
-    font-size: 0.9rem;
-    font-weight: 800;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    transition: all 0.15s;
-  }
-  .tab-btn.active {
-    border-color: #0f172a;
-    background: #0f172a;
-    color: #fff;
-    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12);
-  }
-  .tab-count {
-    font-size: 0.72rem;
-    background: #e2e8f0;
-    color: #334155;
-    padding: 1px 7px;
-    border-radius: 999px;
-  }
-  .tab-btn.active .tab-count {
-    background: rgba(255,255,255,0.22);
-    color: #fff;
-  }
-
-  /* ===== フィルターバー（標準／発展） ===== */
-  .filter-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 14px;
-  }
-  .level-pills {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-  }
-  .pill-btn {
-    border: 1.5px solid var(--border);
-    background: #fff;
-    color: #475569;
-    padding: 6px 13px;
-    border-radius: 999px;
-    font-size: 0.78rem;
-    font-weight: 800;
-    cursor: pointer;
-  }
-  .pill-btn.active {
-    background: #2563eb;
-    border-color: #2563eb;
-    color: #fff;
-  }
-  .acc-bulk-btns {
-    display: flex;
-    gap: 6px;
-  }
-  .bulk-btn {
-    border: 1px solid var(--border);
-    background: #fff;
-    color: #475569;
-    padding: 5px 10px;
-    border-radius: 8px;
-    font-size: 0.74rem;
-    font-weight: 700;
-    cursor: pointer;
-  }
-
-  /* ===== ツールバー（モード②：手動色分け用） ===== */
   .palette-bar {
-    background: #fff;
-    border: 1.5px solid var(--border);
-    border-radius: 12px;
-    padding: 10px 14px;
-    margin-bottom: 14px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 8px;
-    position: sticky;
-    top: 62px;
-    z-index: 30;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    background: #fff; border: 1.5px solid var(--border); border-radius: 12px; padding: 10px 12px;
+    margin-bottom: 14px; position: sticky; top: 56px; z-index: 30; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
   }
-  .palette-label {
-    font-size: 0.76rem;
-    font-weight: 800;
-    color: var(--muted);
-  }
-  .palette-btns {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-  }
-  .pal-btn {
-    border: 2px solid transparent;
-    border-radius: 8px;
-    padding: 5px 11px;
-    font-size: 0.78rem;
-    font-weight: 800;
-    cursor: pointer;
-  }
+  .palette-btns { display: flex; gap: 5px; flex-wrap: wrap; }
+  .pal-btn { border: 2px solid transparent; border-radius: 8px; padding: 5px 9px; font-size: 0.74rem; font-weight: 800; cursor: pointer; }
   .pal-btn.selected { border-color: #0f172a; box-shadow: 0 0 0 2px rgba(15,23,42,0.15); }
   .pal-s { background: var(--s-bg); color: var(--s-color); }
   .pal-v { background: var(--v-bg); color: var(--v-color); }
   .pal-o { background: var(--o-bg); color: var(--o-color); }
   .pal-c { background: var(--c-bg); color: var(--c-color); }
   .pal-m { background: var(--m-bg); color: var(--m-color); }
+  .pal-conj { background: var(--conj-bg); color: var(--conj-color); }
+  .pal-prep { background: var(--prep-bg); color: var(--prep-color); }
+  .pal-pron { background: var(--pron-bg); color: var(--pron-color); }
+  .pal-part { background: var(--part-bg); color: var(--part-color); border: 1px dashed #ea580c; }
+  .pal-star { background: var(--star-bg); color: var(--star-color); border: 1px solid #facc15; }
+  .pal-slash { background: #f1f5f9; color: #334155; border: 1px dashed #64748b; }
   .pal-clear { background: #f8fafc; color: #334155; border: 1px solid #cbd5e1; }
 
-  /* ===== アコーディオン（折りたたみ共通） ===== */
-  .accordion {
-    background: #fff;
-    border: 1.5px solid var(--border);
-    border-radius: 14px;
-    margin-bottom: 12px;
-    overflow: hidden;
-    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
-  }
-  .accordion.intro-acc {
-    border-color: #6366f1;
-    border-width: 2px;
-  }
-  .accordion-header {
-    width: 100%;
-    background: #fff;
-    border: none;
-    padding: 13px 16px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    cursor: pointer;
-    text-align: left;
-    transition: background 0.12s;
-  }
+  .card { background: var(--card); border: 1.5px solid var(--border); border-radius: 16px; padding: 18px 20px; margin-bottom: 14px; }
+  .card-title { font-size: 1rem; font-weight: 800; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+  .intro-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .intro-card { background: #fff; border: 1.5px solid #c7d2fe; border-radius: 12px; padding: 12px 14px; }
+  .intro-card h3 { font-size: 0.86rem; font-weight: 800; color: #3730a3; margin-bottom: 5px; }
+  .intro-card p, .intro-card li { font-size: 0.8rem; color: #334155; line-height: 1.55; }
+  .intro-card ul { padding-left: 16px; }
+  .compare-box { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+  @media (max-width: 640px) { .compare-box { grid-template-columns: 1fr; } }
+  .cmp-card { border-radius: 10px; padding: 11px 13px; font-size: 0.8rem; line-height: 1.5; }
+  .cmp-std { background: var(--std-bg); border: 1px solid var(--std-border); color: var(--std-text); }
+  .cmp-adv { background: var(--adv-bg); border: 1px solid var(--adv-border); color: var(--adv-text); }
+  .legend-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .legend-item { font-size: 0.74rem; font-weight: 800; padding: 4px 9px; border-radius: 8px; }
+
+  .filter-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .pill-btn { border: 1.5px solid var(--border); background: #fff; color: #475569; padding: 6px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; cursor: pointer; }
+  .pill-btn.active { background: #2563eb; border-color: #2563eb; color: #fff; }
+  .accordion { background: #fff; border: 1.5px solid var(--border); border-radius: 14px; margin-bottom: 10px; overflow: hidden; }
+  .accordion-header { width: 100%; background: #fff; border: none; padding: 13px 16px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; text-align: left; }
   .accordion-header:hover { background: #f8fafc; }
-  .intro-acc .accordion-header {
-    background: #eef2ff;
-  }
-  .intro-acc .accordion-header:hover { background: #e0e7ff; }
-  .acc-title-wrap {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .acc-title {
-    font-size: 0.95rem;
-    font-weight: 800;
-    color: var(--text);
-  }
-  .acc-sub {
-    font-size: 0.74rem;
-    font-weight: 700;
-    color: var(--muted);
-  }
-  .acc-count {
-    font-size: 0.72rem;
-    font-weight: 800;
-    background: #f1f5f9;
-    color: #475569;
-    padding: 2px 8px;
-    border-radius: 999px;
-  }
-  .acc-chevron {
-    font-size: 0.85rem;
-    color: #64748b;
-    font-weight: 900;
-    transition: transform 0.2s;
-    flex-shrink: 0;
-  }
-  .accordion.open .acc-chevron {
-    transform: rotate(180deg);
-  }
-  .accordion-body {
-    display: none;
-    padding: 14px 16px;
-    border-top: 1px solid #e2e8f0;
-    background: #f8fafc;
-  }
-  .accordion.open .accordion-body {
-    display: block;
-  }
+  .acc-title { font-size: 0.92rem; font-weight: 800; color: var(--text); }
+  .acc-sub { font-size: 0.74rem; color: var(--muted); margin-left: 8px; font-weight: 700; }
+  .acc-count { font-size: 0.7rem; background: #f1f5f9; color: #475569; padding: 2px 8px; border-radius: 999px; font-weight: 800; margin-left: 6px; }
+  .accordion-body { display: none; padding: 14px 16px; border-top: 1px solid #e2e8f0; background: #f8fafc; }
+  .accordion.open .accordion-body { display: block; }
+  .accordion.open .acc-chevron { transform: rotate(180deg); }
 
-  /* ===== イントロダクションカード ===== */
-  .intro-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 10px;
-    margin-bottom: 12px;
-  }
-  .intro-card {
-    background: #fff;
-    border: 1.5px solid #c7d2fe;
-    border-radius: 12px;
-    padding: 13px 14px;
-  }
-  .intro-card h3 {
-    font-size: 0.86rem;
-    font-weight: 800;
-    color: #3730a3;
-    margin-bottom: 6px;
-  }
-  .intro-card p, .intro-card li {
-    font-size: 0.8rem;
-    color: #334155;
-    line-height: 1.55;
-  }
-  .intro-card ul {
-    padding-left: 16px;
-  }
-  .compare-box {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-top: 8px;
-  }
-  @media (max-width: 640px) {
-    .compare-box { grid-template-columns: 1fr; }
-  }
-  .cmp-card {
-    border-radius: 10px;
-    padding: 11px 13px;
-    font-size: 0.8rem;
-    line-height: 1.5;
-  }
-  .cmp-std {
-    background: var(--std-bg);
-    border: 1px solid var(--std-border);
-    color: var(--std-text);
-  }
-  .cmp-adv {
-    background: var(--adv-bg);
-    border: 1px solid var(--adv-border);
-    color: var(--adv-text);
-  }
-  .cmp-card strong { display: block; margin-bottom: 4px; font-size: 0.82rem; }
+  /* 取り込みパネル */
+  .import-panel { background: #f0fdf4; border: 2px solid #10b981; border-radius: 14px; padding: 16px 18px; margin-bottom: 14px; }
+  .import-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .import-head h3 { font-size: 0.95rem; font-weight: 800; color: #065f46; }
+  .import-close { border: none; background: #dcfce7; color: #065f46; width: 28px; height: 28px; border-radius: 50%; font-weight: 900; cursor: pointer; }
 
-  /* ===== 問題カード ===== */
-  .q-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 16px 18px;
-    margin-bottom: 12px;
-    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
-  }
-  .q-card:last-child { margin-bottom: 0; }
-  .q-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 10px;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .q-meta {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
-  }
-  .q-num {
-    background: #0f172a;
-    color: #fff;
-    font-size: 0.74rem;
-    font-weight: 800;
-    padding: 2px 9px;
-    border-radius: 999px;
-  }
-  .lvl-badge {
-    font-size: 0.68rem;
-    font-weight: 800;
-    padding: 2px 7px;
-    border-radius: 6px;
-  }
-  .lvl-std { background: var(--std-bg); color: var(--std-text); border: 1px solid var(--std-border); }
-  .lvl-adv { background: var(--adv-bg); color: var(--adv-text); border: 1px solid var(--adv-border); }
-  .q-tag {
-    font-size: 0.72rem;
-    font-weight: 700;
-    color: #475569;
-    background: #f1f5f9;
-    padding: 2px 8px;
-    border-radius: 6px;
-  }
-  .q-del-btn {
-    border: none;
-    background: transparent;
-    color: #94a3b8;
-    font-size: 0.72rem;
-    font-weight: 700;
-    cursor: pointer;
-    text-decoration: underline;
-  }
-  .q-del-btn:hover { color: #dc2626; }
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .stat-box { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 10px; text-align: center; }
+  .stat-num { font-size: 1.35rem; font-weight: 900; line-height: 1.2; }
+  .stat-lbl { font-size: 0.7rem; font-weight: 800; color: #64748b; margin-top: 2px; }
+  .stat-ok .stat-num { color: var(--ok-color); }
+  .stat-warn .stat-num { color: var(--warn-color); }
+  .stat-ask .stat-num { color: var(--ask-color); }
+  .stat-un .stat-num { color: #64748b; }
 
-  /* 英文表示エリア */
+  .history-list { display: flex; flex-direction: column; gap: 8px; }
+  .hist-item {
+    background: #fff; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 11px 14px;
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    cursor: pointer; transition: border-color 0.15s;
+  }
+  .hist-item:hover { border-color: #2563eb; }
+  .hist-left { flex: 1; min-width: 220px; }
+  .hist-meta { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 4px; }
+  .tag-badge { font-size: 0.68rem; font-weight: 800; padding: 2px 7px; border-radius: 6px; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+  .student-badge { font-size: 0.68rem; font-weight: 800; padding: 2px 7px; border-radius: 6px; background: #f3e8ff; color: #6b21a8; border: 1px solid #e9d5ff; }
+  .date-badge { font-size: 0.68rem; font-weight: 700; color: #64748b; }
+  .hist-eng { font-size: 0.88rem; font-weight: 700; color: #0f172a; }
+  .status-pill { font-size: 0.74rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+  .st-ok-pill { background: var(--ok-bg); color: var(--ok-color); border: 1px solid var(--ok-border); }
+  .st-warn-pill { background: var(--warn-bg); color: var(--warn-color); border: 1px solid var(--warn-border); }
+  .st-ask-pill { background: var(--ask-bg); color: var(--ask-color); border: 1px solid var(--ask-border); }
+  .st-un-pill { background: #f1f5f9; color: #64748b; border: 1px solid #cbd5e1; }
+
+  /* インライン編集ボックス */
+  .edit-box { width: 100%; background: #eff6ff; border: 1.5px solid #93c5fd; border-radius: 10px; padding: 12px; margin-top: 8px; }
+  .edit-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+  @media (max-width: 600px) { .edit-row { grid-template-columns: 1fr; } }
+
   .sentence-area {
     font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    font-size: 1.38rem;
-    font-weight: 700;
-    line-height: 2.35;
-    word-spacing: 0.1em;
-    padding: 14px 14px 10px;
-    background: #f8fafc;
-    border: 1.5px solid #e2e8f0;
-    border-radius: 10px;
-    margin-bottom: 12px;
+    font-size: 1.32rem; font-weight: 700; line-height: 2.35; padding: 14px; background: #f8fafc;
+    border: 1.5px solid #e2e8f0; border-radius: 12px; margin-bottom: 12px;
   }
-  @media (max-width: 600px) {
-    .sentence-area { font-size: 1.15rem; line-height: 2.15; }
-  }
-  .word {
-    display: inline-block;
-    padding: 0 4px;
-    margin: 2px 1px;
-    border-radius: 6px;
-    cursor: pointer;
-    position: relative;
-    user-select: none;
-    transition: background 0.12s;
-  }
-  .manual-mode .word:hover { background: #e2e8f0; }
-
+  .word { display: inline-block; padding: 0 4px; margin: 2px 1px; border-radius: 6px; cursor: pointer; position: relative; user-select: none; }
   .role-S { background: var(--s-bg) !important; color: var(--s-color) !important; }
   .role-V { background: var(--v-bg) !important; color: var(--v-color) !important; }
   .role-O { background: var(--o-bg) !important; color: var(--o-color) !important; }
   .role-C { background: var(--c-bg) !important; color: var(--c-color) !important; }
   .role-M { background: var(--m-bg) !important; color: var(--m-color) !important; }
+  .role-CONJ { background: var(--conj-bg) !important; color: var(--conj-color) !important; }
+  .role-PREP { background: var(--prep-bg) !important; color: var(--prep-color) !important; }
+  .role-PRON { background: var(--pron-bg) !important; color: var(--pron-color) !important; }
+  .role-PART { background: var(--part-bg) !important; color: var(--part-color) !important; box-shadow: inset 0 0 0 1.5px #ea580c; }
+  .role-STAR { background: var(--star-bg) !important; color: var(--star-color) !important; box-shadow: inset 0 0 0 1.5px #eab308; }
 
-  .role-S::after, .role-V::after, .role-O::after, .role-C::after, .role-M::after {
-    position: absolute;
-    top: -15px;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 0.62rem;
-    font-weight: 900;
-    line-height: 1;
-    padding: 1px 4px;
-    border-radius: 4px;
+  .role-S::after, .role-V::after, .role-O::after, .role-C::after, .role-M::after,
+  .role-CONJ::after, .role-PREP::after, .role-PRON::after, .role-PART::after, .role-STAR::after {
+    position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
+    font-size: 0.58rem; font-weight: 900; line-height: 1; padding: 1px 4px; border-radius: 4px; white-space: nowrap;
   }
   .role-S::after { content: "S"; color: var(--s-color); background: #fff; border: 1px solid var(--s-color); }
   .role-V::after { content: "V"; color: var(--v-color); background: #fff; border: 1px solid var(--v-color); }
   .role-O::after { content: "O"; color: var(--o-color); background: #fff; border: 1px solid var(--o-color); }
   .role-C::after { content: "C"; color: var(--c-color); background: #fff; border: 1px solid var(--c-color); }
   .role-M::after { content: "M"; color: var(--m-color); background: #fff; border: 1px solid var(--m-color); }
+  .role-CONJ::after { content: "接"; color: var(--conj-color); background: #fff; border: 1px solid var(--conj-color); }
+  .role-PREP::after { content: "前"; color: var(--prep-color); background: #fff; border: 1px solid var(--prep-color); }
+  .role-PRON::after { content: "代"; color: var(--pron-color); background: #fff; border: 1px solid var(--pron-color); }
+  .role-PART::after { content: "分(非V)"; color: var(--part-color); background: #fff; border: 1px solid var(--part-color); }
+  .role-STAR::after { content: "★"; color: var(--star-color); background: #fff; border: 1px solid #eab308; }
+  .word.has-slash::before { content: "/"; color: #ef4444; font-weight: 900; margin-right: 4px; }
 
-  .slash-mark { color: #94a3b8; font-weight: 900; margin: 0 3px; }
-  .bracket { color: #334155; font-weight: 900; padding: 0 1px; }
-
-  /* ステップボタン */
-  .step-controls {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-    margin-bottom: 8px;
-  }
-  .step-btn {
-    border: 1.5px solid #cbd5e1;
-    background: #fff;
-    color: #334155;
-    padding: 7px 12px;
-    border-radius: 8px;
-    font-size: 0.8rem;
-    font-weight: 800;
-    cursor: pointer;
-  }
+  .step-controls { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+  .step-btn { border: 1.5px solid #cbd5e1; background: #fff; color: #334155; padding: 6px 11px; border-radius: 8px; font-size: 0.78rem; font-weight: 800; cursor: pointer; }
   .step-btn.on { background: #0f172a; color: #fff; border-color: #0f172a; }
-  .step-btn.primary { background: #2563eb; color: #fff; border-color: #2563eb; }
-
-  .info-box {
-    border-radius: 9px;
-    padding: 10px 13px;
-    margin-top: 7px;
-    font-size: 0.88rem;
-    line-height: 1.55;
-  }
-  .box-slash { background: #f1f5f9; border-left: 4px solid #64748b; color: #334155; }
+  .info-box { border-radius: 9px; padding: 9px 12px; margin-top: 6px; font-size: 0.86rem; }
+  .box-slash { background: #f1f5f9; border-left: 4px solid #64748b; }
   .box-trans { background: #eff6ff; border-left: 4px solid #2563eb; color: #1e3a8a; }
-  .box-point { background: #fffbeb; border-left: 4px solid #d97706; color: #78350f; font-size: 0.83rem; }
-  .box-lbl { font-size: 0.7rem; font-weight: 800; opacity: 0.85; margin-bottom: 2px; }
+  .box-point { background: #fffbeb; border-left: 4px solid #d97706; color: #78350f; }
 
-  /* ===== 取り込みパネル（モーダル風） ===== */
-  .import-panel {
-    background: #fff;
-    border: 2px solid #059669;
-    border-radius: 16px;
-    padding: 18px 20px;
-    margin-bottom: 16px;
-    box-shadow: 0 8px 24px rgba(5, 150, 105, 0.14);
-  }
-  .import-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 12px;
-  }
-  .import-head h2 { font-size: 0.96rem; font-weight: 800; color: #065f46; }
-  .import-close {
-    border: none; background: #f1f5f9; color: #475569;
-    width: 28px; height: 28px; border-radius: 50%; font-weight: 800; cursor: pointer;
-  }
-  .import-meta-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1.2fr;
-    gap: 8px;
-    margin-bottom: 10px;
-  }
-  @media (max-width: 640px) {
-    .import-meta-row { grid-template-columns: 1fr; }
-  }
-  .form-group label {
-    display: block;
-    font-size: 0.72rem;
-    font-weight: 800;
-    color: #334155;
-    margin-bottom: 3px;
-  }
-  .form-input {
-    width: 100%;
-    padding: 8px 10px;
-    border: 1.5px solid #cbd5e1;
-    border-radius: 8px;
-    font-size: 0.86rem;
-    font-weight: 700;
-  }
-  .import-textarea {
-    width: 100%;
-    min-height: 110px;
-    padding: 11px;
-    border: 1.5px solid #cbd5e1;
-    border-radius: 10px;
-    font-family: "Segoe UI", Roboto, sans-serif;
-    font-size: 0.88rem;
-    line-height: 1.55;
-    margin-bottom: 10px;
-    resize: vertical;
-  }
-  .import-desc {
-    font-size: 0.76rem;
-    color: #475569;
-    margin-bottom: 8px;
-    line-height: 1.45;
-  }
-  .import-actions {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    align-items: center;
-  }
-  .btn-imp {
-    border: none; border-radius: 8px; padding: 9px 15px;
-    font-size: 0.82rem; font-weight: 800; cursor: pointer;
-  }
-  .btn-imp-save { background: #059669; color: #fff; }
-  .btn-imp-cancel { background: #e2e8f0; color: #334155; }
-
-  .session-actions {
-    display: flex;
-    justify-content: flex-end;
-    margin-bottom: 10px;
-  }
-  .btn-del-session {
-    border: 1px solid #fecaca;
-    background: #fef2f2;
-    color: #b91c1c;
-    padding: 5px 10px;
-    border-radius: 7px;
-    font-size: 0.74rem;
-    font-weight: 800;
-    cursor: pointer;
-  }
-
-  .empty-state {
-    background: #fff;
-    border: 2px dashed #cbd5e1;
-    border-radius: 14px;
-    padding: 36px 20px;
-    text-align: center;
-    color: #64748b;
-    font-weight: 700;
-    font-size: 0.88rem;
-  }
-
-  .toast {
-    position: fixed;
-    bottom: 22px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: #0f172a;
-    color: #fff;
-    padding: 10px 20px;
-    border-radius: 999px;
-    font-size: 0.82rem;
-    font-weight: 800;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-    z-index: 60;
-  }
+  .btn-primary { border: none; background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 0.84rem; font-weight: 800; cursor: pointer; }
+  .btn-green { border: none; background: #059669; color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 0.84rem; font-weight: 800; cursor: pointer; }
+  .btn-purple { border: none; background: #7c3aed; color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 0.84rem; font-weight: 800; cursor: pointer; }
+  .btn-outline { border: 1.5px solid #cbd5e1; background: #fff; color: #334155; padding: 9px 14px; border-radius: 10px; font-size: 0.82rem; font-weight: 800; cursor: pointer; }
+  .btn-edit { border: 1px solid #bfdbfe; background: #eff6ff; color: #1d4ed8; padding: 4px 10px; border-radius: 7px; font-size: 0.74rem; font-weight: 800; cursor: pointer; }
+  .btn-danger { border: 1px solid #fecaca; background: #fef2f2; color: #b91c1c; padding: 4px 10px; border-radius: 7px; font-size: 0.74rem; font-weight: 800; cursor: pointer; }
+  .btn-judge { width: 100%; padding: 12px; border: none; border-radius: 10px; background: #2563eb; color: #fff; font-size: 0.96rem; font-weight: 800; cursor: pointer; margin-top: 8px; }
+  .form-input, .form-textarea, .trans-input { width: 100%; padding: 9px 11px; border: 1.5px solid #cbd5e1; border-radius: 9px; font-size: 0.9rem; font-family: inherit; background: #fff; }
+  .form-textarea, .trans-input { min-height: 74px; resize: vertical; }
+  .form-select { padding: 7px 10px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.82rem; font-weight: 700; background: #fff; }
+  .eval-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+  @media (max-width: 520px) { .eval-btns { grid-template-columns: 1fr; } }
+  .eval-btn { border: 2px solid transparent; border-radius: 10px; padding: 10px; font-size: 0.86rem; font-weight: 800; cursor: pointer; }
+  .eval-ok { background: var(--ok-bg); color: var(--ok-color); border-color: var(--ok-border); }
+  .eval-warn { background: var(--warn-bg); color: var(--warn-color); border-color: var(--warn-border); }
+  .eval-ask { background: var(--ask-bg); color: var(--ask-color); border-color: var(--ask-border); }
+  .progress-bar { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+  .p-dot { width: 32px; height: 32px; border-radius: 8px; border: 1.5px solid #cbd5e1; background: #fff; font-weight: 800; cursor: pointer; }
+  .p-dot.current { border-color: #0f172a; box-shadow: 0 0 0 2px rgba(15,23,42,0.18); }
+  .p-dot.st-ok { background: var(--ok-bg); color: var(--ok-color); border-color: var(--ok-border); }
+  .p-dot.st-warn { background: var(--warn-bg); color: var(--warn-color); border-color: var(--warn-border); }
+  .p-dot.st-ask { background: var(--ask-bg); color: var(--ask-color); border-color: var(--ask-border); }
+  .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 10px 20px; border-radius: 999px; font-size: 0.82rem; font-weight: 800; z-index: 60; }
   .hidden { display: none !important; }
 </style>
 </head>
@@ -648,980 +211,733 @@
 
 <header>
   <div class="header-inner">
-    <h1>📖 英文読解 解説ビューア <span class="ver-badge">v3</span></h1>
-    <div class="header-right">
-      <button class="import-open-btn" onclick="openImportPanel()">＋ 生徒の英文を取り込む</button>
-      <div class="mode-switch">
-        <button id="btnModeStep" class="mode-btn active" onclick="setMode('step')">① ステップ解説</button>
-        <button id="btnModeManual" class="mode-btn" onclick="setMode('manual')">② 指タップ色分け</button>
-      </div>
-    </div>
+    <h1>📖 英文読解アプリ <span class="ver-badge">v10.0</span></h1>
+    <span style="font-size:0.74rem; color:#cbd5e1; font-weight:700;">英文法確認マップ(G01〜G25)準拠・生徒別管理</span>
   </div>
 </header>
 
 <div class="container">
-  <!-- 生徒英文取り込みパネル -->
-  <div id="importPanel" class="import-panel hidden">
-    <div class="import-head">
-      <h2>📥 生徒から送られた英文を「日付の塊」として保存</h2>
-      <button class="import-close" onclick="closeImportPanel()">✕</button>
-    </div>
-    <div class="import-meta-row">
-      <div class="form-group">
-        <label>生徒名</label>
-        <input id="inpStudent" type="text" class="form-input" placeholder="例：ひかる / 祐弥" list="studentSuggestions">
-        <datalist id="studentSuggestions"></datalist>
-      </div>
-      <div class="form-group">
-        <label>日付</label>
-        <input id="inpDate" type="date" class="form-input">
-      </div>
-      <div class="form-group">
-        <label>メモ・出典（任意）</label>
-        <input id="inpMemo" type="text" class="form-input" placeholder="例：ワークP.32、学校のプリント など">
-      </div>
-    </div>
-    <p class="import-desc">
-      <strong>1行1英文</strong>（LINEコピペ可）または <strong>JSON形式のステップ解説データ</strong> をそのまま貼り付けてください。
-    </p>
-    <textarea id="importTextarea" class="import-textarea" placeholder="It may be the last game for the three students who are in the third grade.
-Jim will eat sushi tomorrow."></textarea>
-    <div class="import-actions">
-      <button class="btn-imp btn-imp-save" onclick="saveImportedSession()">💾 アーカイブに保存する</button>
-      <button class="btn-imp btn-imp-cancel" onclick="closeImportPanel()">キャンセル</button>
-    </div>
+  <div class="mode-tabs">
+    <button id="tabIntro" class="mode-tab active" onclick="switchMode('intro')">📘 1. 導入＆単元別ライブラリ</button>
+    <button id="tabStudent" class="mode-tab" onclick="switchMode('student')">🎓 2. 問題を解く・取り込む <span id="stuCount" class="tab-count">0</span></button>
+    <button id="tabManage" class="mode-tab" onclick="switchMode('manage')">📝 3. 問題リスト管理・編集</button>
   </div>
 
-  <!-- 2タブ切替 -->
-  <div class="main-tabs">
-    <button id="tabBtnLibrary" class="tab-btn active" onclick="switchTab('library')">
-      📚 教材ライブラリ（導入＆単元別）<span id="libCount" class="tab-count">0</span>
-    </button>
-    <button id="tabBtnArchive" class="tab-btn" onclick="switchTab('archive')">
-      👤 生徒別・日付別アーカイブ <span id="arcCount" class="tab-count">0</span>
-    </button>
-  </div>
-
-  <!-- カラーパレット（モード②：手動色分け用） -->
-  <div id="paletteBar" class="palette-bar hidden">
-    <span class="palette-label">🎨 色を選んで単語をタップ：</span>
-    <div class="palette-btns">
-      <button class="pal-btn pal-s selected" onclick="selectBrush('S', this)">S（主語）</button>
-      <button class="pal-btn pal-v" onclick="selectBrush('V', this)">V（動詞）</button>
-      <button class="pal-btn pal-o" onclick="selectBrush('O', this)">O（目的語）</button>
-      <button class="pal-btn pal-c" onclick="selectBrush('C', this)">C（補語）</button>
-      <button class="pal-btn pal-m" onclick="selectBrush('M', this)">M（修飾）</button>
-      <button class="pal-btn pal-clear" onclick="selectBrush('NONE', this)">消しゴム</button>
+  <!-- ===== モード1：導入＆単元別ライブラリ ===== -->
+  <div id="viewIntro">
+    <div class="card">
+      <div class="card-title">📘 英文読解の4つの原則（全講師・生徒共通）</div>
+      <div class="intro-grid">
+        <div class="intro-card"><h3>① まず骨組み（S・V）を掴む</h3><ul><li>動詞（V）を目印に主語（S）を探す。</li><li><strong>There V S</strong> は後ろの名詞がS。</li></ul></div>
+        <div class="intro-card"><h3>② 左から「問いかけ」ながら読む</h3><ul><li>前置詞・接続詞の前でスラッシュ（/）を入れ、語順のまま意味を足す。</li></ul></div>
+        <div class="intro-card"><h3>③ 3つの「隠れた目印」に気づく</h3><ul><li>代名詞（it/them）、等位接続詞（and/or）、省略パターンを見抜く。</li></ul></div>
+        <div class="intro-card"><h3>④ 動詞(V) vs 分詞（非V）を見分ける</h3><ul><li><strong>過去分詞・Ving単独は動詞(V)じゃない！</strong>オレンジ色の「分(非V)」で色分けして区別する。</li></ul></div>
+      </div>
+      <div class="compare-box">
+        <div class="cmp-card cmp-std"><strong>🟢 標準レベルの焦点</strong>基本の骨組み（S・V / There V S）、関係代名詞、and、that省略、第5文型（make/keep O C）と help O 原形。</div>
+        <div class="cmp-card cmp-adv"><strong>🔴 発展レベルの焦点</strong>長い主語、分詞＋関係代名詞の入れ子、keep O C vs keep ～ing、thatの役割判定、離れた動詞の並列。</div>
+      </div>
+      <div class="legend-grid">
+        <span class="legend-item pal-s">S 主語</span>
+        <span class="legend-item pal-v">V 動詞</span>
+        <span class="legend-item pal-o">O 目的語</span>
+        <span class="legend-item pal-c">C 補語</span>
+        <span class="legend-item pal-m">M 修飾</span>
+        <span class="legend-item pal-conj">接 接続語</span>
+        <span class="legend-item pal-prep">前 前置詞</span>
+        <span class="legend-item pal-pron">代 代名詞</span>
+        <span class="legend-item pal-part">分(非V) 過去分詞・Ving</span>
+        <span class="legend-item pal-star">★ 重要</span>
+      </div>
+      <div style="margin-top:12px;">
+        <button class="btn-primary" onclick="switchMode('student')">🎓 さっそく問題を解いてみる →</button>
+      </div>
     </div>
-  </div>
 
-  <!-- タブ1：教材ライブラリ -->
-  <div id="viewLibrary">
     <div class="filter-bar">
-      <div class="level-pills">
-        <button class="pill-btn active" data-lvl="all" onclick="setLevelFilter('all', this)">すべて表示</button>
-        <button class="pill-btn" data-lvl="std" onclick="setLevelFilter('std', this)">🟢 標準レベル</button>
-        <button class="pill-btn" data-lvl="adv" onclick="setLevelFilter('adv', this)">🔴 発展レベル</button>
-      </div>
-      <div class="acc-bulk-btns">
-        <button class="bulk-btn" onclick="toggleAllLibAccordions(true)">すべて開く</button>
-        <button class="bulk-btn" onclick="toggleAllLibAccordions(false)">すべて閉じる</button>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button class="pill-btn active" onclick="setLibFilter('all', this)">すべて表示</button>
+        <button class="pill-btn" onclick="setLibFilter('std', this)">🟢 標準レベル</button>
+        <button class="pill-btn" onclick="setLibFilter('adv', this)">🔴 発展レベル</button>
       </div>
     </div>
-
-    <!-- 共通イントロダクション（折りたたみ） -->
-    <div id="introAccordion" class="accordion intro-acc open">
-      <button class="accordion-header" onclick="toggleAccordionEl('introAccordion')">
-        <div class="acc-title-wrap">
-          <span class="acc-title">📘 英文読解イントロダクション（全講師共通の原則）</span>
-          <span class="acc-sub">最初に生徒と見せる基本ルール</span>
-        </div>
-        <span class="acc-chevron">▼</span>
-      </button>
-      <div class="accordion-body">
-        <div class="intro-grid">
-          <div class="intro-card">
-            <h3>① まず骨組み（S・V）を大きく掴む</h3>
-            <ul>
-              <li>動詞（V）を目印に、主語（S）のかたまりを探す。</li>
-              <li>Sが長くても「1つのS」として大きく捉える。</li>
-              <li><strong>There V S</strong> は後ろの名詞がSになる。</li>
-            </ul>
-          </div>
-          <div class="intro-card">
-            <h3>② 左から「問いかけ」ながら読む</h3>
-            <ul>
-              <li>前置詞や接続詞の前で「何に対して？」「どんな名詞？」「何のために？」とツッコミを入れる。</li>
-              <li>きれいな日本語に訳し上げず、<strong>スラッシュ（/）</strong>の順に意味を足す。</li>
-            </ul>
-          </div>
-          <div class="intro-card">
-            <h3>③ 3つの「隠れた目印」に気づく</h3>
-            <ul>
-              <li><strong>代名詞（it / them）</strong>：必ず前の名詞と結びつける。</li>
-              <li><strong>等位接続詞（and / or）</strong>：直後の品詞を見て、何と何が並ぶか確認。</li>
-              <li><strong>省略パターン</strong>：「名詞＋SV」＝関係詞省略、「think/say/hear/hope＋SV」＝that省略。</li>
-            </ul>
-          </div>
-          <div class="intro-card">
-            <h3>④ 止まらない＆類推する</h3>
-            <ul>
-              <li>分からない空欄や並べ替えは、いったん置いて最後まで読む。</li>
-              <li>知らない語も注とパーツから意味を類推する。</li>
-            </ul>
-          </div>
-        </div>
-        <div class="compare-box">
-          <div class="cmp-card cmp-std">
-            <strong>🟢 標準レベルの焦点</strong>
-            基本の骨組み（S・V / There V S）、関係代名詞（主格・目的格省略）、等位接続詞 and、think/say/hear/hope＋that省略、第5文型（make/keep O C）と help O 原形を確実に拾う。
-          </div>
-          <div class="cmp-card cmp-adv">
-            <strong>🔴 発展レベルの焦点</strong>
-            長い主語、修飾の入れ子（分詞＋関係代名詞）、keep O C と keep ～ing の区別、that の役割判定（接続詞省略 vs 指示代名詞）、離れた動詞の並列を正確に読み解く。
-          </div>
-        </div>
-      </div>
-    </div>
-
     <div id="libraryContainer"></div>
   </div>
 
-  <!-- タブ2：生徒別・日付別アーカイブ -->
-  <div id="viewArchive" class="hidden">
-    <div class="filter-bar">
-      <div class="level-pills" id="studentFilterPills"></div>
-      <div class="acc-bulk-btns">
-        <button class="bulk-btn" onclick="toggleAllArcAccordions(true)">すべて開く</button>
-        <button class="bulk-btn" onclick="toggleAllArcAccordions(false)">すべて閉じる</button>
+  <!-- ===== モード2：問題を解く・取り込む ===== -->
+  <div id="viewStudent" class="hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+      <button class="btn-green" onclick="toggleImportPanel()">＋ 問題を取り込む（英文・JSON）</button>
+      <button class="btn-purple" onclick="copyAiPrompt()">🤖 AI変換プロンプトをコピー</button>
+    </div>
+
+    <!-- 取り込みパネル -->
+    <div id="importPanel" class="import-panel hidden">
+      <div class="import-head">
+        <h3>📥 問題を取り込む（1行1英文 または AIで作ったJSON）</h3>
+        <button class="import-close" onclick="toggleImportPanel()">✕</button>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:8px;">
+        <input id="importStudentInput" class="form-input" style="max-width:180px;" placeholder="誰から？(例: 田中)" list="studentListDatalist">
+        <datalist id="studentListDatalist"></datalist>
+        <select id="importUnitSelect" class="form-select"></select>
+        <input type="file" id="jsonFileInput" accept=".json,application/json" onchange="handleJsonFile(event)" style="font-size:0.76rem;">
+      </div>
+      <textarea id="importTextarea" class="form-textarea" placeholder="LINEで来た英文（1行1文）または AIで作ったJSON（[{...}]）をそのまま貼り付け"></textarea>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+        <button class="btn-green" onclick="runImport('append')">＋ 履歴を残して追加（追記）</button>
+        <button class="btn-outline" onclick="runImport('replace')">↻ すべて入れ替える</button>
       </div>
     </div>
-    <div id="archiveContainer"></div>
+
+    <!-- サマリー＆絞り込み -->
+    <div class="card">
+      <div class="card-title">📊 学習の進捗・正答記録</div>
+      <div class="stats-grid" id="statsGrid"></div>
+      <div class="filter-bar" style="margin-bottom:8px;">
+        <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+          <button class="pill-btn active" data-sf="all" onclick="setStatusFilter('all', this)">すべて</button>
+          <button class="pill-btn" data-sf="un" onclick="setStatusFilter('un', this)">⬜ 未実施</button>
+          <button class="pill-btn" data-sf="ok" onclick="setStatusFilter('ok', this)">⭕ バッチリ</button>
+          <button class="pill-btn" data-sf="warn" onclick="setStatusFilter('warn', this)">🤔 怪しい</button>
+          <button class="pill-btn" data-sf="ask" onclick="setStatusFilter('ask', this)">🙋 質問したい</button>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <select id="studentFilterSelect" class="form-select" onchange="setStudentFilter(this.value)">
+          <option value="all">生徒：全員</option>
+        </select>
+        <select id="unitFilterSelect" class="form-select" onchange="setUnitFilter(this.value)">
+          <option value="all">単元タグ：すべて</option>
+        </select>
+        <input id="searchInput" class="form-input" style="max-width:220px; padding:6px 10px; font-size:0.82rem;" placeholder="🔍 英文・メモで検索..." oninput="renderHistoryAndProgress()">
+      </div>
+    </div>
+
+    <!-- パレット -->
+    <div class="palette-bar">
+      <div class="palette-btns">
+        <button class="pal-btn pal-s selected" onclick="selectBrush('S', this)">S 主語</button>
+        <button class="pal-btn pal-v" onclick="selectBrush('V', this)">V 動詞</button>
+        <button class="pal-btn pal-o" onclick="selectBrush('O', this)">O 目的語</button>
+        <button class="pal-btn pal-c" onclick="selectBrush('C', this)">C 補語</button>
+        <button class="pal-btn pal-m" onclick="selectBrush('M', this)">M 修飾</button>
+        <button class="pal-btn pal-conj" onclick="selectBrush('CONJ', this)">接 接続</button>
+        <button class="pal-btn pal-prep" onclick="selectBrush('PREP', this)">前 前置</button>
+        <button class="pal-btn pal-pron" onclick="selectBrush('PRON', this)">代 代名</button>
+        <button class="pal-btn pal-part" onclick="selectBrush('PART', this)">分(非V)</button>
+        <button class="pal-btn pal-star" onclick="selectBrush('STAR', this)">★ 重要</button>
+        <button class="pal-btn pal-slash" onclick="selectBrush('SLASH', this)">／ 区切</button>
+        <button class="pal-btn pal-clear" onclick="selectBrush('NONE', this)">消す</button>
+      </div>
+    </div>
+
+    <div id="progressBar" class="progress-bar"></div>
+    <div id="exerciseCard" class="card"></div>
+
+    <div id="summaryCard" class="card hidden">
+      <h2 style="font-size:1.05rem; font-weight:800; margin-bottom:6px;">🎉 おつかれさま！結果を先生に送れます</h2>
+      <textarea id="reportText" class="form-textarea" style="min-height:130px; margin:8px 0;" readonly></textarea>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn-green" onclick="copyReport()">📋 結果をコピーして先生に送る</button>
+        <button class="btn-outline" onclick="restartExercise()">もう一度解く</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🗂 問題履歴一覧（タップしてその問題を解く・見直す）</div>
+      <div id="historyList" class="history-list"></div>
+    </div>
+  </div>
+
+  <!-- ===== モード3：問題リスト管理・編集 ===== -->
+  <div id="viewManage" class="hidden">
+    <div class="card">
+      <div class="card-title">📝 英文を直接追加する（生徒名・日時を自動記録）</div>
+      <div style="display:grid; gap:8px; margin-bottom:10px;">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <input id="mStudent" class="form-input" placeholder="誰から？(例: 田中 / 共通)" list="studentListDatalist">
+          <select id="mUnit" class="form-select"></select>
+        </div>
+        <input id="mTag" class="form-input" placeholder="メモ・出典（例：ワークP.32 / 宿題）">
+        <textarea id="mEng" class="form-textarea" placeholder="英文を入力（1行1文でまとめて追加もOK）"></textarea>
+        <input id="mTrans" class="form-input" placeholder="模範訳（任意・1文のとき）">
+        <input id="mPoint" class="form-input" placeholder="解説ポイント（任意）">
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn-primary" onclick="addManagedQuestion()">＋ リストに追加する</button>
+        <button class="btn-purple" onclick="copyAiPrompt()">🤖 AI変換プロンプトをコピー</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <div class="card-title" style="margin-bottom:0;">📚 登録済みの問題リスト（編集・削除・生徒別コピー）</div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+          <select id="manageStudentFilter" class="form-select" onchange="renderManage()">
+            <option value="all">表示：全員</option>
+          </select>
+          <button class="btn-green" style="padding:7px 12px; font-size:0.78rem;" onclick="copyFilteredAsJson()">📋 表示中だけJSONコピー</button>
+          <button class="btn-outline" style="padding:7px 12px; font-size:0.78rem;" onclick="copyFilteredAsText()">📋 表示中だけ英文コピー</button>
+        </div>
+      </div>
+      <div id="manageList" class="history-list"></div>
+    </div>
   </div>
 </div>
 
 <div id="toast" class="toast hidden"></div>
 
 <script>
-  const STORAGE_KEY_ARCHIVE = "eng_reading_viewer_v3_archive";
-
-  // ===== 単元別 オリジナル教材ライブラリ（過去問の引用ゼロ・全16文オリジナル） =====
-  const LIBRARY_CATEGORIES = [
+  const LIB_CATEGORIES = [
     {
-      id: "cat_there_sv",
-      title: "1. 骨組み・長い主語・There V S",
-      desc: "主語の範囲を見抜く基本＆倒置形",
+      id: "cat1", title: "1. 骨組み・長い主語・There V S", desc: "主語の範囲を見抜く基本＆倒置形",
       items: [
-        {
-          id: "L_SV1", level: "std", tag: "標準｜There V S",
-          tokens: [
-            { text: "There", role: "M" },
-            { text: "will", role: "V" },
-            { text: "be", role: "V" },
-            { text: "a", role: "S" },
-            { text: "science", role: "S" },
-            { text: "show", role: "S" },
-            { text: "/", isSlash: true },
-            { text: "(", isBracket: true },
-            { text: "by", role: "M" },
-            { text: "our", role: "M" },
-            { text: "students", role: "M" },
-            { text: ")", isBracket: true },
-            { text: "/", isSlash: true },
-            { text: "(", isBracket: true },
-            { text: "next", role: "M" },
-            { text: "week.", role: "M" },
-            { text: ")", isBracket: true }
-          ],
-          slashTrans: "サイエンスショーがあるだろう ／ 私たちの生徒による ／ 来週。",
-          fullTrans: "来週、私たちの生徒によるサイエンスショーが開かれます。",
-          point: "There V S の形では、後ろにある名詞（a science show）が主語 S。by 以下は「誰による？」の飾り（M）。"
-        },
-        {
-          id: "L_SV2", level: "std", tag: "標準｜動名詞の長い主語",
-          tokens: [
-            { text: "[", isBracket: true },
-            { text: "Reviewing", role: "S" },
-            { text: "them", role: "S" },
-            { text: "]", isBracket: true },
-            { text: "/", isSlash: true },
-            { text: "may", role: "V" },
-            { text: "help", role: "V" },
-            { text: "to", role: "V" },
-            { text: "raise", role: "V" },
-            { text: "your", role: "O" },
-            { text: "score.", role: "O" }
-          ],
-          slashTrans: "それらを復習することは ／ 点数を上げる助けになるかもしれない。",
-          fullTrans: "それら（単語やミス）を復習することは、点数を上げる助けになるかもしれません。",
-          point: "動詞（may help）を目印に前を1つのS（Reviewing them）と捉える。them は直前に出てきた名詞を指す。"
-        },
-        {
-          id: "L_SV3", level: "adv", tag: "発展｜長い主語",
-          tokens: [
-            { text: "The", role: "S" },
-            { text: "total", role: "S" },
-            { text: "number", role: "S" },
-            { text: "(", isBracket: true },
-            { text: "of", role: "S" },
-            { text: "visitors", role: "S" },
-            { text: "to", role: "S" },
-            { text: "the", role: "S" },
-            { text: "museum", role: "S" },
-            { text: "last", role: "S" },
-            { text: "month", role: "S" },
-            { text: ")", isBracket: true },
-            { text: "/", isSlash: true },
-            { text: "was", role: "V" },
-            { text: "the", role: "C" },
-            { text: "highest", role: "C" },
-            { text: "ever.", role: "C" }
-          ],
-          slashTrans: "先月その博物館を訪れた人の合計数は ／ これまでで最も高かった。",
-          fullTrans: "先月のその博物館の総来館者数は、過去最高でした。",
-          point: "was（V）までがすべて1つのS。後ろに前置詞句が続いても、核は number（数）→ was（だった）。"
-        }
+        { id: "L1", level: "std", tag: "標準｜There V S", tokens: [{text:"There",role:"M"},{text:"will",role:"V"},{text:"be",role:"V"},{text:"a",role:"S"},{text:"science",role:"S"},{text:"show",role:"S"},{text:"/",isSlash:true},{text:"(by",role:"PREP"},{text:"our",role:"M"},{text:"students)",role:"M"},{text:"(next",role:"M"},{text:"week.)",role:"M"}], slash:"サイエンスショーがあるだろう ／ 私たちの生徒による ／ 来週。", trans:"来週、私たちの生徒によるサイエンスショーが開かれます。", point:"There V S の形では後ろの名詞（a science show）が主語 S。" }
       ]
     },
     {
-      id: "cat_rel",
-      title: "2. 関係代名詞（主格・目的格・省略・入れ子）",
-      desc: "名詞の後ろから「どんな〜？」と説明するカタマリ",
+      id: "cat2", title: "2. 関係代名詞（主格・目的格・省略・入れ子）", desc: "名詞の後ろから説明するカタマリ",
       items: [
-        {
-          id: "L_REL1", level: "std", tag: "標準｜関係代名詞 who（主格）",
-          tokens: [
-            { text: "She", role: "S" },
-            { text: "is", role: "V" },
-            { text: "a", role: "C" },
-            { text: "kind", role: "C" },
-            { text: "teacher", role: "C" },
-            { text: "/", isSlash: true },
-            { text: "(", isBracket: true },
-            { text: "for", role: "M" },
-            { text: "the", role: "M" },
-            { text: "students", role: "M" },
-            { text: ")", isBracket: true },
-            { text: "/", isSlash: true },
-            { text: "[", isBracket: true },
-            { text: "who", role: "M" },
-            { text: "are", role: "M" },
-            { text: "new", role: "M" },
-            { text: "to", role: "M" },
-            { text: "this", role: "M" },
-            { text: "school.", role: "M" },
-            { text: "]", isBracket: true }
-          ],
-          slashTrans: "彼女は親切な先生だ ／ 生徒たちにとって ／ この学校に新しく来た。",
-          fullTrans: "彼女は、この学校に新しく来た生徒たちにとって親切な先生です。",
-          point: "骨組みは She is a kind teacher。「どんな生徒？」→ who 以下で後ろから説明。"
-        },
-        {
-          id: "L_REL2", level: "std", tag: "標準｜目的格の省略",
-          tokens: [
-            { text: "There", role: "M" },
-            { text: "are", role: "V" },
-            { text: "many", role: "S" },
-            { text: "useful", role: "S" },
-            { text: "apps", role: "S" },
-            { text: "/", isSlash: true },
-            { text: "(", isBracket: true },
-            { text: "in", role: "M" },
-            { text: "addition", role: "M" },
-            { text: "to", role: "M" },
-            { text: "the", role: "M" },
-            { text: "tool", role: "M" },
-            { text: "[", isBracket: true },
-            { text: "we", role: "M" },
-            { text: "used", role: "M" },
-            { text: "today.", role: "M" },
-            { text: "]", isBracket: true },
-            { text: ")", isBracket: true }
-          ],
-          slashTrans: "たくさんの便利なアプリがある ／ ツールに加えて ／ 私たちが今日使った。",
-          fullTrans: "私たちが今日使ったツールに加えて、他にもたくさんの便利なアプリがあります。",
-          point: "「名詞（the tool）＋ SV（we used）」が見えたら、目的格の関係代名詞の省略を疑う。"
-        },
-        {
-          id: "L_REL3", level: "adv", tag: "発展｜分詞＋関係代名詞の入れ子",
-          tokens: [
-            { text: "There", role: "M" },
-            { text: "is", role: "V" },
-            { text: "a", role: "S" },
-            { text: "startup", role: "S" },
-            { text: "/", isSlash: true },
-            { text: "[", isBracket: true },
-            { text: "developing", role: "M" },
-            { text: "a", role: "M" },
-            { text: "small", role: "M" },
-            { text: "robot", role: "M" },
-            { text: "/", isSlash: true },
-            { text: "[", isBracket: true },
-            { text: "which", role: "M" },
-            { text: "can", role: "M" },
-            { text: "clean", role: "M" },
-            { text: "windows.", role: "M" },
-            { text: "]", isBracket: true },
-            { text: "]", isBracket: true }
-          ],
-          slashTrans: "あるベンチャー企業がある ／ 小さなロボットを開発している ／ 窓を掃除できる。",
-          fullTrans: "窓を掃除できる小型ロボットを開発しているベンチャー企業があります。",
-          point: "「どんな企業？」→ developing以下（現在分詞）。「どんなロボット？」→ which以下（関係代名詞）の2段重ね。"
-        }
+        { id: "L2", level: "std", tag: "標準｜who（主格）", tokens: [{text:"She",role:"S"},{text:"is",role:"V"},{text:"a",role:"C"},{text:"kind",role:"C"},{text:"teacher",role:"C"},{text:"/",isSlash:true},{text:"for",role:"PREP"},{text:"the",role:"M"},{text:"students",role:"M"},{text:"who",role:"M"},{text:"are",role:"M"},{text:"new",role:"M"},{text:"here.",role:"M"}], slash:"彼女は親切な先生だ ／ 生徒たちにとって ／ ここに新しく来た。", trans:"彼女はここに新しく来た生徒にとって親切な先生です。", point:"骨組みは She is a kind teacher。who 以下は students の説明。" }
       ]
     },
     {
-      id: "cat_conj_coord",
-      title: "3. 等位接続詞（and / but / or）",
-      desc: "直後の品詞を見て「何と何が並んでいるか」を特定",
+      id: "cat3", title: "3. 等位接続詞（and / but / so / or）", desc: "何と何が並んでいるかを特定",
       items: [
-        {
-          id: "L_CC1", level: "std", tag: "標準｜動詞の並列 and",
-          tokens: [
-            { text: "Ken", role: "S" },
-            { text: "went", role: "V" },
-            { text: "(", isBracket: true },
-            { text: "to", role: "M" },
-            { text: "the", role: "M" },
-            { text: "park", role: "M" },
-            { text: ")", isBracket: true },
-            { text: "(", isBracket: true },
-            { text: "with", role: "M" },
-            { text: "his", role: "M" },
-            { text: "dog", role: "M" },
-            { text: ")", isBracket: true },
-            { text: "/", isSlash: true },
-            { text: "and", role: "M" },
-            { text: "met", role: "V" },
-            { text: "his", role: "O" },
-            { text: "old", role: "O" },
-            { text: "friend.", role: "O" }
-          ],
-          slashTrans: "ケンは犬と公園に行った ／ そして昔の友人に会った。",
-          fullTrans: "ケンは犬を連れて公園へ行き、昔の友人に会いました。",
-          point: "and の直後が met（過去形の動詞）なので、前の過去形動詞 went と並列で結ばれている。"
-        },
-        {
-          id: "L_CC2", level: "adv", tag: "発展｜離れた動詞の並列",
-          tokens: [
-            { text: "Local", role: "S" },
-            { text: "shops", role: "S" },
-            { text: "are", role: "V" },
-            { text: "trying", role: "V" },
-            { text: "to", role: "O" },
-            { text: "reduce", role: "O" },
-            { text: "food", role: "O" },
-            { text: "waste", role: "O" },
-            { text: "/", isSlash: true },
-            { text: "and", role: "M" },
-            { text: "share", role: "O" },
-            { text: "extra", role: "O" },
-            { text: "items", role: "O" },
-            { text: "(", isBracket: true },
-            { text: "with", role: "M" },
-            { text: "neighbors.", role: "M" },
-            { text: ")", isBracket: true }
-          ],
-          slashTrans: "地元の店は食品ロスを減らそうとしている ／ そして余った品を分け合おうとしている ／ 近所の人たちと。",
-          fullTrans: "地元の商店は食品ロスを減らし、余った商品を近所の人々と分け合おうとしています。",
-          point: "and の後ろの share（原形）が前の reduce（原形）と対応。文が長いときほど並列のペアを確認する。"
-        }
+        { id: "L3", level: "std", tag: "標準｜動詞の並列 and / 結果 so", tokens: [{text:"I",role:"S"},{text:"watched",role:"V"},{text:"TV",role:"O"},{text:"/",isSlash:true},{text:"and",role:"CONJ"},{text:"got",role:"V"},{text:"up",role:"V"},{text:"late,",role:"M"},{text:"/",isSlash:true},{text:"so",role:"CONJ"},{text:"I",role:"S"},{text:"didn't",role:"V"},{text:"have",role:"V"},{text:"breakfast.",role:"O"}], slash:"私はテレビを見た ／ そして遅く起きた ／ だから朝食を食べなかった。", trans:"テレビを見て遅く起きたので、朝食を食べませんでした。", point:"and が過去形動詞 watched と got up を並列で結んでいます。" }
       ]
     },
     {
-      id: "cat_conj_sub",
-      title: "4. 従位接続詞・that節の省略・間接疑問文",
-      desc: "when / because / so that / that省略（think, say, hear, hope）",
+      id: "cat4", title: "4. 従位接続詞・that節の省略・間接疑問文", desc: "think / say / hear / hope + SV",
       items: [
-        {
-          id: "L_SC1", level: "std", tag: "標準｜that の省略",
-          tokens: [
-            { text: "The", role: "S" },
-            { text: "coach", role: "S" },
-            { text: "hopes", role: "V" },
-            { text: "/", isSlash: true },
-            { text: "[", isBracket: true },
-            { text: "we", role: "O" },
-            { text: "will", role: "O" },
-            { text: "win", role: "O" },
-            { text: "the", role: "O" },
-            { text: "next", role: "O" },
-            { text: "match.", role: "O" },
-            { text: "]", isBracket: true }
-          ],
-          slashTrans: "監督は願っている ／ 私たちが次の試合に勝つことを。",
-          fullTrans: "監督は、私たちが次の試合に勝つことを願っています。",
-          point: "think / say / hear / hope の直後に SV が続いたら、接続詞 that の省略と反射的に見抜く。"
-        },
-        {
-          id: "L_SC2", level: "std", tag: "標準｜間接疑問文",
-          tokens: [
-            { text: "Now", role: "M" },
-            { text: "I", role: "S" },
-            { text: "understand", role: "V" },
-            { text: "/", isSlash: true },
-            { text: "[", isBracket: true },
-            { text: "why", role: "O" },
-            { text: "this", role: "O" },
-            { text: "library", role: "O" },
-            { text: "is", role: "O" },
-            { text: "so", role: "O" },
-            { text: "popular.", role: "O" },
-            { text: "]", isBracket: true }
-          ],
-          slashTrans: "今、私は理解している ／ なぜこの図書館がそんなに人気なのかを。",
-          fullTrans: "なぜこの図書館がそんなに人気なのか、今わかりました。",
-          point: "why 以下が1つのカタマリ（名詞節）として understand の目的語（O）になっている。"
-        },
-        {
-          id: "L_SC3", level: "adv", tag: "発展｜that の見極め（指示代名詞）",
-          tokens: [
-            { text: "You", role: "S" },
-            { text: "may", role: "V" },
-            { text: "think", role: "V" },
-            { text: "/", isSlash: true },
-            { text: "[", isBracket: true },
-            { text: "that", role: "O" },
-            { text: "is", role: "O" },
-            { text: "not", role: "O" },
-            { text: "an", role: "O" },
-            { text: "easy", role: "O" },
-            { text: "habit.", role: "O" },
-            { text: "]", isBracket: true }
-          ],
-          slashTrans: "あなたは思うかもしれない ／ それは簡単な習慣ではないと。",
-          fullTrans: "あなたはそれは簡単な習慣ではないと思うかもしれません。",
-          point: "think の後ろに「that＋動詞（is）」が来ている！接続詞 that が省略され、見えている that は主語（それ）になっている。"
-        }
+        { id: "L4", level: "std", tag: "標準｜that省略", tokens: [{text:"The",role:"S"},{text:"coach",role:"S"},{text:"hopes",role:"V"},{text:"/",isSlash:true},{text:"we",role:"O"},{text:"will",role:"O"},{text:"win",role:"O"},{text:"the",role:"O"},{text:"match.",role:"O"}], slash:"監督は願っている ／ 私たちが試合に勝つことを。", trans:"監督は私たちが試合に勝つことを願っています。", point:"hopes の直後に SV が来ているので接続詞 that の省略。" }
       ]
     },
     {
-      id: "cat_svoc",
-      title: "5. 第5文型（make/keep O C）＆ help O 原形",
-      desc: "O が C の状態になる・O が〜するのを助ける",
+      id: "cat5", title: "5. 第5文型（make/keep O C）＆ help O 原形", desc: "O が C の状態になる",
       items: [
-        {
-          id: "L_OC1", level: "std", tag: "標準｜keep O C",
-          tokens: [
-            { text: "This", role: "S" },
-            { text: "bottle", role: "S" },
-            { text: "keeps", role: "V" },
-            { text: "your", role: "O" },
-            { text: "drink", role: "O" },
-            { text: "cold", role: "C" },
-            { text: "(", isBracket: true },
-            { text: "all", role: "M" },
-            { text: "day.", role: "M" },
-            { text: ")", isBracket: true }
-          ],
-          slashTrans: "このボトルは保つ ／ あなたの飲み物を冷たく ／ 一日中。",
-          fullTrans: "このボトルは一日中あなたの飲み物を冷たく保ちます。",
-          point: "keep + O（your drink）+ C（cold）で「OをCの状態に保つ」。"
-        },
-        {
-          id: "L_OC2", level: "std", tag: "標準｜help O 原形",
-          tokens: [
-            { text: "These", role: "S" },
-            { text: "notes", role: "S" },
-            { text: "help", role: "V" },
-            { text: "us", role: "O" },
-            { text: "prepare", role: "C" },
-            { text: "(", isBracket: true },
-            { text: "for", role: "M" },
-            { text: "the", role: "M" },
-            { text: "exam.", role: "M" },
-            { text: ")", isBracket: true }
-          ],
-          slashTrans: "これらのノートは私たちを助ける ／ 準備することを ／ 試験に対して。",
-          fullTrans: "これらのノートは私たちが試験に備えるのを助けてくれます。",
-          point: "入試長文で頻出の形。「help＋人＋動詞の原形」で「人が〜するのを助ける」。"
-        },
-        {
-          id: "L_OC3", level: "adv", tag: "発展｜keep ～ing との区別",
-          tokens: [
-            { text: "She", role: "S" },
-            { text: "can", role: "V" },
-            { text: "keep", role: "V" },
-            { text: "practicing", role: "O" },
-            { text: "English", role: "O" },
-            { text: "/", isSlash: true },
-            { text: "(", isBracket: true },
-            { text: "for", role: "M" },
-            { text: "two", role: "M" },
-            { text: "hours.", role: "M" },
-            { text: ")", isBracket: true }
-          ],
-          slashTrans: "彼女は英語を練習し続けることができる ／ 2時間。",
-          fullTrans: "彼女は2時間英語を練習し続けることができます。",
-          point: "後ろが名詞＋形容詞なら keep O C（〜に保つ）、後ろが ～ing なら keep ～ing（〜し続ける）。"
-        }
+        { id: "L5", level: "std", tag: "標準｜keep O C", tokens: [{text:"This",role:"S"},{text:"bottle",role:"S"},{text:"keeps",role:"V"},{text:"your",role:"O"},{text:"drink",role:"O"},{text:"cold.",role:"C"}], slash:"このボトルは保つ ／ あなたの飲み物を冷たく。", trans:"このボトルは飲み物を冷たく保ちます。", point:"keep + O + C（形容詞）で「OをCの状態に保つ」。" }
       ]
     },
     {
-      id: "cat_expr",
-      title: "6. 頻出表現・時制・比較（without / more and more）",
-      desc: "知らないと訳がズレる重要表現のセット",
+      id: "cat6", title: "6. 頻出表現・時制・比較（without / more and more）", desc: "重要表現セット",
       items: [
-        {
-          id: "L_EX1", level: "std", tag: "標準｜比較級 and 比較級",
-          tokens: [
-            { text: "More", role: "S" },
-            { text: "and", role: "S" },
-            { text: "more", role: "S" },
-            { text: "people", role: "S" },
-            { text: "are", role: "V" },
-            { text: "using", role: "V" },
-            { text: "electronic", role: "O" },
-            { text: "tickets.", role: "O" }
-          ],
-          slashTrans: "ますます多くの人々が使っている ／ 電子チケットを。",
-          fullTrans: "ますます多くの人々が電子チケットを利用しています。",
-          point: "比較級 and 比較級で「ますます〜」。In the past と Today の対比（時制の変化）にも注意。"
-        },
-        {
-          id: "L_EX2", level: "std", tag: "標準｜without（仮定のニュアンス）",
-          tokens: [
-            { text: "(", isBracket: true },
-            { text: "Without", role: "M" },
-            { text: "a", role: "M" },
-            { text: "good", role: "M" },
-            { text: "map,", role: "M" },
-            { text: ")", isBracket: true },
-            { text: "/", isSlash: true },
-            { text: "you", role: "S" },
-            { text: "would", role: "V" },
-            { text: "have", role: "V" },
-            { text: "trouble", role: "O" },
-            { text: "(", isBracket: true },
-            { text: "in", role: "M" },
-            { text: "finding", role: "M" },
-            { text: "it.", role: "M" },
-            { text: ")", isBracket: true }
-          ],
-          slashTrans: "もし良い地図がなかったら ／ あなたは苦労するだろう ／ それを見つけるのに。",
-          fullTrans: "良い地図がなければ、それを見つけるのに苦労するでしょう。",
-          point: "without は「〜なしで」だけでなく「〜がなかったら」。have trouble in ～ing（〜するのに苦労する）も重要。"
-        }
+        { id: "L6", level: "std", tag: "標準｜比較級 and 比較級", tokens: [{text:"More",role:"S"},{text:"and",role:"CONJ"},{text:"more",role:"S"},{text:"people",role:"S"},{text:"are",role:"V"},{text:"using",role:"V"},{text:"it.",role:"O"}], slash:"ますます多くの人々が使っている ／ それを。", trans:"ますます多くの人々がそれを使っています。", point:"比較級 and 比較級で「ますます〜」。" }
+      ]
+    },
+    {
+      id: "cat7", title: "7. 動詞(V) vs 過去分詞・Ving（動詞じゃない！）", desc: "オレンジ色「分(非V)」で一目で区別する",
+      items: [
+        { id: "L7", level: "adv", tag: "発展｜過去分詞（名詞を飾る）", tokens: [{text:"The",role:"S"},{text:"book",role:"S"},{text:"written",role:"PART"},{text:"by",role:"PREP"},{text:"him",role:"M"},{text:"/",isSlash:true},{text:"is",role:"V"},{text:"popular.",role:"C"}], slash:"その本（彼によって書かれた）は ／ 人気がある。", trans:"彼によって書かれたその本は人気があります。", point:"written は過去分詞なので動詞(V)ではありません！本当の動詞(V)は is です。" },
+        { id: "L8", level: "adv", tag: "発展｜Ving（名詞を飾る）", tokens: [{text:"The",role:"S"},{text:"boy",role:"S"},{text:"running",role:"PART"},{text:"in",role:"PREP"},{text:"the",role:"M"},{text:"park",role:"M"},{text:"/",isSlash:true},{text:"is",role:"V"},{text:"Ken.",role:"C"}], slash:"その少年（公園で走っている）は ／ ケンです。", trans:"公園で走っているその少年はケンです。", point:"running 単独は動詞(V)ではありません。名詞 boy を後ろから飾る分詞（非V）です。" }
       ]
     }
   ];
 
-  let currentTab = "library"; // "library" or "archive"
-  let currentMode = "step";   // "step" or "manual"
-  let currentBrush = "S";
-  let levelFilter = "all";    // "all", "std", "adv"
-  let studentFilter = "all";  // "all" or student name
+  // 英文法確認マップ.pdf ＆ english_questions.js 完全準拠の単元リスト
+  const UNIT_OPTIONS = [
+    "G01: be動詞（現在）",
+    "G02: 一般動詞（現在）",
+    "G03: 名詞・代名詞・冠詞",
+    "G04: 命令文・感嘆文",
+    "G05: 現在進行形",
+    "G06: 助動詞①（can）",
+    "G07: 過去形（一般動詞）",
+    "G08: 過去形（be動詞）",
+    "G09: 過去進行形",
+    "G10: 助動詞②（未来表現：will / be going to）",
+    "G11: 助動詞③（must / have to / should / may / shall）",
+    "G12: 5文型（SV / SVC / SVO / SVOO / SVOC）",
+    "G13: 接続詞（等位・従属）",
+    "G14: There is / are 構文",
+    "G15: 動名詞（〜ing）",
+    "G16: 不定詞①（名詞的用法）",
+    "G17: 不定詞②（形容詞・副詞的用法）",
+    "G18: 不定詞③（構文・疑問詞＋to）",
+    "G19: 比較①（比較級・最上級）",
+    "G20: 比較②（同等比較・疑問詞比較）",
+    "G21: 受動態（受け身）",
+    "G22: 現在完了①（継続）",
+    "G23: 現在完了②（経験・完了）",
+    "G24: 分詞の後置修飾",
+    "G25: 関係代名詞・間接疑問文",
+    "P01: 前置詞・熟語表現",
+    "R01: 読解総合・長文構文",
+    "その他"
+  ];
 
-  let archiveSessions = [];   // [{ id, student, date, memo, items: [...] }]
-  const stepStates = {};      // { itemId: { showSlash, showColor, showTrans } }
-  const manualMarks = {};     // { "itemId_tokenIdx": "S" }
+  // 旧v9タグからの自動変換マップ
+  const LEGACY_UNIT_MAP = {
+    "1. 骨組み・There V S": "G14: There is / are 構文",
+    "2. 関係代名詞": "G25: 関係代名詞・間接疑問文",
+    "3. 等位接続詞（and/but/so）": "G13: 接続詞（等位・従属）",
+    "4. 従位接続詞・that省略・間接疑問": "G13: 接続詞（等位・従属）",
+    "5. 第5文型・help O 原形": "G12: 5文型（SV / SVC / SVO / SVOO / SVOC）",
+    "6. 頻出表現・時制・比較": "G19: 比較①（比較級・最上級）",
+    "7. 動詞(V) vs 分詞（非V）": "G24: 分詞の後置修飾"
+  };
+
+  const AI_PROMPT_TEMPLATE = `以下の英文を、英文読解アプリ（v10.0・英文法確認マップ準拠）に取り込めるJSON配列形式に変換してください。
+余計な前置きは不要で、JSONコードのみ出力してください。
+
+【出力形式のルール】
+- unit は以下から最も合うものを1つ選ぶ：
+  ${UNIT_OPTIONS.join(" / ")}
+- student は「生徒名（わからなければ "共通"）」
+- sentDate は今日の日付（YYYY-MM-DD HH:MM）
+- trans に自然な和訳、point に中学生向けの簡潔な構文解説を入れる
+
+[
+  {
+    "id": "Q1",
+    "student": "共通",
+    "unit": "G24: 分詞の後置修飾",
+    "tag": "過去分詞",
+    "sentDate": "${new Date().toISOString().slice(0,10)}",
+    "eng": "元の英文",
+    "trans": "自然な和訳",
+    "point": "解説ポイント"
+  }
+]
+
+【変換する英文】
+（ここに英文を貼り付ける）`;
+
+  const STORAGE_KEY_Q = "eng_v9_questions";
+  const STORAGE_KEY_P = "eng_v9_progress";
+
+  let questions = [
+    { id: "Q1", student: "共通", unit: "G24: 分詞の後置修飾", tag: "分詞（非V）の見分け方", sentDate: nowStr(), eng: "The book written by him is popular.", trans: "彼によって書かれたその本は人気があります。", point: "written は過去分詞なので「分(非V)」。本当の動詞(V)は is です。" },
+    { id: "Q2", student: "共通", unit: "G13: 接続詞（等位・従属）", tag: "動詞の並列 and / 結果 so", sentDate: nowStr(), eng: "One day, I watched TV until late at night and got up late the next morning, so I didn't have breakfast.", trans: "ある日、私は夜遅くまでテレビを見て翌朝遅く起きたので、朝食を食べませんでした。", point: "and が watched と got up を並列で結んでいます。" }
+  ];
+  let progress = {};
+  let currentIdx = 0;
+  let currentBrush = "S";
+  let libFilter = "all";
+  let statusFilter = "all";
+  let unitFilter = "all";
+  let studentFilter = "all";
+  let editingId = null;
+  const libStates = {};
+
+  function nowStr() {
+    const d = new Date();
+    const pad = n => String(n).padStart(2, "0");
+    return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  }
+  function todayDateOnly() { return new Date().toISOString().slice(0, 10); }
 
   function init() {
-    loadArchive();
-    const today = new Date().toISOString().slice(0, 10);
-    document.getElementById("inpDate").value = today;
-    renderLibrary();
-    renderArchive();
-    updateCounts();
-  }
-
-  function loadArchive() {
     try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_ARCHIVE));
-      archiveSessions = Array.isArray(saved) ? saved : [];
-    } catch (e) {
-      archiveSessions = [];
-    }
+      const s = JSON.parse(localStorage.getItem(STORAGE_KEY_Q));
+      if (Array.isArray(s) && s.length) {
+        const kidaSpecificMap = {
+          "KIDA_261228_01": "G17: 不定詞②（形容詞・副詞的用法）",
+          "KIDA_261228_02": "G18: 不定詞③（構文・疑問詞＋to）",
+          "KIDA_261228_03": "G18: 不定詞③（構文・疑問詞＋to）",
+          "KIDA_261228_04": "G22: 現在完了①（継続）",
+          "KIDA_261228_05": "G23: 現在完了②（経験・完了）",
+          "KIDA_261228_06": "G23: 現在完了②（経験・完了）",
+          "KIDA_261228_07": "G18: 不定詞③（構文・疑問詞＋to）",
+          "KIDA_261228_08": "G15: 動名詞（〜ing）",
+          "KIDA_261228_09": "G16: 不定詞①（名詞的用法）",
+          "KIDA_261228_10": "G22: 現在完了①（継続）"
+        };
+        questions = s.map(q => {
+          if (kidaSpecificMap[q.id] && LEGACY_UNIT_MAP[q.unit]) {
+            return { ...q, unit: kidaSpecificMap[q.id] };
+          }
+          if (LEGACY_UNIT_MAP[q.unit]) {
+            return { ...q, unit: LEGACY_UNIT_MAP[q.unit] };
+          }
+          return q;
+        });
+      }
+    } catch(e){}
+    try { progress = JSON.parse(localStorage.getItem(STORAGE_KEY_P)) || {}; } catch(e){}
+
+    const unitOptsHtml = UNIT_OPTIONS.map(u => `<option value="${esc(u)}">${esc(u)}</option>`).join("");
+    document.getElementById("importUnitSelect").innerHTML = unitOptsHtml;
+    document.getElementById("mUnit").innerHTML = unitOptsHtml;
+
+    syncStudentLists();
+    renderLib(); renderStudent(); renderManage();
   }
 
-  function saveArchive() {
-    try {
-      localStorage.setItem(STORAGE_KEY_ARCHIVE, JSON.stringify(archiveSessions));
-    } catch (e) {}
-    updateCounts();
+  function saveAll() {
+    try { localStorage.setItem(STORAGE_KEY_Q, JSON.stringify(questions)); localStorage.setItem(STORAGE_KEY_P, JSON.stringify(progress)); } catch(e){}
+    document.getElementById("stuCount").textContent = questions.length;
+    syncStudentLists();
   }
 
-  function updateCounts() {
-    let libTotal = 0;
-    LIBRARY_CATEGORIES.forEach(c => libTotal += c.items.length);
-    document.getElementById("libCount").textContent = libTotal;
-    document.getElementById("arcCount").textContent = archiveSessions.length;
+  function syncStudentLists() {
+    const students = [...new Set(questions.map(q => q.student || "共通"))];
+    document.getElementById("studentListDatalist").innerHTML = students.map(st => `<option value="${esc(st)}">`).join("");
 
-    const students = [...new Set(archiveSessions.map(s => s.student))];
-    document.getElementById("studentSuggestions").innerHTML = students.map(st => `<option value="${escapeHtml(st)}">`).join("");
-  }
+    const sSel = document.getElementById("studentFilterSelect");
+    const curS = studentFilter;
+    sSel.innerHTML = `<option value="all">生徒：全員</option>` + students.map(st => `<option value="${esc(st)}" ${st===curS?"selected":""}>${esc(st)}</option>`).join("");
 
-  function escapeHtml(str) {
-    return String(str || "").replace(/[&<>"']/g, m => ({
-      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-    }[m]));
+    const mSel = document.getElementById("manageStudentFilter");
+    const curM = mSel.value || "all";
+    mSel.innerHTML = `<option value="all">表示：全員</option>` + students.map(st => `<option value="${esc(st)}" ${st===curM?"selected":""}>${esc(st)}</option>`).join("");
   }
 
   function showToast(msg) {
-    const t = document.getElementById("toast");
-    t.textContent = msg;
-    t.classList.remove("hidden");
-    clearTimeout(window._toastTimer);
-    window._toastTimer = setTimeout(() => t.classList.add("hidden"), 2300);
+    const t = document.getElementById("toast"); t.textContent = msg; t.classList.remove("hidden");
+    clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.add("hidden"), 2500);
+  }
+  function esc(s) { return String(s||"").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m])); }
+
+  function copyAiPrompt() {
+    navigator.clipboard.writeText(AI_PROMPT_TEMPLATE).then(() => showToast("AI変換プロンプトをコピーしました！そのままチャットに貼れます")).catch(() => showToast("コピーに失敗しました"));
   }
 
-  function switchTab(tab) {
-    currentTab = tab;
-    document.getElementById("tabBtnLibrary").classList.toggle("active", tab === "library");
-    document.getElementById("tabBtnArchive").classList.toggle("active", tab === "archive");
-    document.getElementById("viewLibrary").classList.toggle("hidden", tab !== "library");
-    document.getElementById("viewArchive").classList.toggle("hidden", tab !== "archive");
-  }
-
-  function setMode(mode) {
-    currentMode = mode;
-    document.getElementById("btnModeStep").classList.toggle("active", mode === "step");
-    document.getElementById("btnModeManual").classList.toggle("active", mode === "manual");
-    document.getElementById("paletteBar").classList.toggle("hidden", mode !== "manual");
-    renderLibrary();
-    renderArchive();
-  }
-
-  function selectBrush(role, btnEl) {
-    currentBrush = role;
-    document.querySelectorAll(".pal-btn").forEach(b => b.classList.remove("selected"));
-    btnEl.classList.add("selected");
-  }
-
-  function setLevelFilter(lvl, btnEl) {
-    levelFilter = lvl;
-    document.querySelectorAll("#viewLibrary .pill-btn").forEach(b => b.classList.remove("active"));
-    btnEl.classList.add("active");
-    renderLibrary();
-  }
-
-  function setStudentFilter(st) {
-    studentFilter = st;
-    renderArchive();
-  }
-
-  function toggleAccordionEl(id) {
-    const el = document.getElementById(id);
-    if (el) el.classList.toggle("open");
-  }
-
-  function toggleAllLibAccordions(open) {
-    document.querySelectorAll("#viewLibrary .accordion").forEach(a => a.classList.toggle("open", open));
-  }
-
-  function toggleAllArcAccordions(open) {
-    document.querySelectorAll("#viewArchive .accordion").forEach(a => a.classList.toggle("open", open));
-  }
-
-  function getStepState(id) {
-    if (!stepStates[id]) stepStates[id] = { showSlash: false, showColor: false, showTrans: false };
-    return stepStates[id];
-  }
-
-  function toggleStep(id, key) {
-    const st = getStepState(id);
-    st[key] = !st[key];
-    renderLibrary();
-    renderArchive();
-  }
-
-  function revealAll(id) {
-    stepStates[id] = { showSlash: true, showColor: true, showTrans: true };
-    renderLibrary();
-    renderArchive();
-  }
-
-  function resetCard(id) {
-    if (currentMode === "step") {
-      stepStates[id] = { showSlash: false, showColor: false, showTrans: false };
-    } else {
-      Object.keys(manualMarks).forEach(k => {
-        if (k.startsWith(id + "_")) delete manualMarks[k];
-      });
-    }
-    renderLibrary();
-    renderArchive();
-  }
-
-  function onWordClick(qId, tIdx) {
-    if (currentMode !== "manual") return;
-    const key = `${qId}_${tIdx}`;
-    if (currentBrush === "NONE" || manualMarks[key] === currentBrush) {
-      delete manualMarks[key];
-    } else {
-      manualMarks[key] = currentBrush;
-    }
-    renderLibrary();
-    renderArchive();
-  }
-
-  function renderCardHtml(s, idx, opts = {}) {
-    const st = getStepState(s.id);
-    const dispNum = "Q" + (idx + 1);
-    const levelBadge = s.level === "std"
-      ? `<span class="lvl-badge lvl-std">標準</span>`
-      : (s.level === "adv" ? `<span class="lvl-badge lvl-adv">発展</span>` : "");
-
-    const tokensHtml = (s.tokens || []).map((tk, tIdx) => {
-      if (tk.isSlash) {
-        return (currentMode === "step" && st.showSlash) ? `<span class="slash-mark">/</span>` : "";
-      }
-      if (tk.isBracket) {
-        return (currentMode === "step" && st.showSlash) ? `<span class="bracket">${escapeHtml(tk.text)}</span>` : "";
-      }
-      let roleClass = "";
-      if (currentMode === "step" && st.showColor && tk.role) {
-        roleClass = `role-${tk.role}`;
-      } else if (currentMode === "manual") {
-        const m = manualMarks[`${s.id}_${tIdx}`];
-        if (m) roleClass = `role-${m}`;
-      }
-      return `<span class="word ${roleClass}" onclick="onWordClick('${s.id}', ${tIdx})">${escapeHtml(tk.text)}</span>`;
-    }).join(" ");
-
-    const controlsHtml = currentMode === "step" ? `
-      <div class="step-controls">
-        <button class="step-btn ${st.showSlash ? "on" : ""}" onclick="toggleStep('${s.id}', 'showSlash')">1. 区切り / カッコ</button>
-        <button class="step-btn ${st.showColor ? "on" : ""}" onclick="toggleStep('${s.id}', 'showColor')">2. SVOC 色分け</button>
-        <button class="step-btn ${st.showTrans ? "on" : ""}" onclick="toggleStep('${s.id}', 'showTrans')">3. 直訳・和訳・解説</button>
-        <button class="step-btn primary" onclick="revealAll('${s.id}')">全部表示</button>
-        <button class="step-btn" onclick="resetCard('${s.id}')">戻す</button>
-      </div>
-    ` : `
-      <div class="step-controls">
-        <button class="step-btn ${st.showTrans ? "on" : ""}" onclick="toggleStep('${s.id}', 'showTrans')">和訳・ポイントを見る</button>
-        <button class="step-btn" onclick="resetCard('${s.id}')">色分けを消す</button>
-      </div>
-    `;
-
-    const infoHtml = `
-      ${(currentMode === "step" && st.showSlash && s.slashTrans) ? `
-        <div class="info-box box-slash">
-          <div class="box-lbl">直訳（左からそのまま）</div>
-          <div>${escapeHtml(s.slashTrans)}</div>
-        </div>` : ""}
-      ${st.showTrans ? `
-        ${s.fullTrans ? `<div class="info-box box-trans"><div class="box-lbl">自然な和訳</div><div><strong>${escapeHtml(s.fullTrans)}</strong></div></div>` : ""}
-        ${s.point ? `<div class="info-box box-point"><div class="box-lbl">💡 ポイント</div><div>${escapeHtml(s.point)}</div></div>` : ""}
-      ` : ""}
-    `;
-
-    const delBtn = opts.sessionId
-      ? `<button class="q-del-btn" onclick="deleteItemFromSession('${opts.sessionId}', '${s.id}')">この文を削除</button>`
-      : "";
-
-    return `
-      <div class="q-card ${currentMode === "manual" ? "manual-mode" : ""}">
-        <div class="q-head">
-          <div class="q-meta">
-            <span class="q-num">${dispNum}</span>
-            ${levelBadge}
-            <span class="q-tag">${escapeHtml(s.tag || "")}</span>
-          </div>
-          ${delBtn}
-        </div>
-        <div class="sentence-area">${tokensHtml}</div>
-        ${controlsHtml}
-        ${infoHtml}
-      </div>
-    `;
-  }
-
-  function renderLibrary() {
-    const container = document.getElementById("libraryContainer");
-    const openIds = new Set(
-      Array.from(container.querySelectorAll(".accordion.open")).map(el => el.id)
-    );
-    const isFirstRender = container.innerHTML === "";
-
-    const html = LIBRARY_CATEGORIES.map((cat, cIdx) => {
-      const filtered = levelFilter === "all"
-        ? cat.items
-        : cat.items.filter(it => it.level === levelFilter);
-      if (filtered.length === 0) return "";
-
-      const accId = "lib_acc_" + cat.id;
-      const shouldOpen = isFirstRender ? (cIdx === 0) : openIds.has(accId);
-
-      return `
-        <div id="${accId}" class="accordion ${shouldOpen ? "open" : ""}">
-          <button class="accordion-header" onclick="toggleAccordionEl('${accId}')">
-            <div class="acc-title-wrap">
-              <span class="acc-title">${escapeHtml(cat.title)}</span>
-              <span class="acc-sub">${escapeHtml(cat.desc)}</span>
-              <span class="acc-count">${filtered.length}文</span>
-            </div>
-            <span class="acc-chevron">▼</span>
-          </button>
-          <div class="accordion-body">
-            ${filtered.map((it, i) => renderCardHtml(it, i)).join("")}
-          </div>
-        </div>
-      `;
-    }).join("");
-
-    container.innerHTML = html || `<div class="empty-state">該当レベルの例文はありません。</div>`;
-  }
-
-  function renderArchive() {
-    const pillContainer = document.getElementById("studentFilterPills");
-    const container = document.getElementById("archiveContainer");
-
-    const students = [...new Set(archiveSessions.map(s => s.student))];
-    pillContainer.innerHTML = [
-      `<button class="pill-btn ${studentFilter === "all" ? "active" : ""}" onclick="setStudentFilter('all')">全員表示</button>`,
-      ...students.map(st =>
-        `<button class="pill-btn ${studentFilter === st ? "active" : ""}" onclick="setStudentFilter('${escapeHtml(st)}')">${escapeHtml(st)}</button>`
-      )
-    ].join("");
-
-    const filtered = studentFilter === "all"
-      ? archiveSessions
-      : archiveSessions.filter(s => s.student === studentFilter);
-
-    if (filtered.length === 0) {
-      container.innerHTML = `<div class="empty-state">まだ取り込んだ英文がありません。<br>右上の「＋ 生徒の英文を取り込む」から、生徒名・日付ごとに保存できます。</div>`;
-      return;
-    }
-
-    const openIds = new Set(
-      Array.from(container.querySelectorAll(".accordion.open")).map(el => el.id)
-    );
-    const isFirstRender = container.querySelectorAll(".accordion").length === 0;
-
-    container.innerHTML = filtered.map((sess, sIdx) => {
-      const accId = "arc_acc_" + sess.id;
-      const shouldOpen = isFirstRender ? (sIdx === 0) : openIds.has(accId);
-      return `
-        <div id="${accId}" class="accordion ${shouldOpen ? "open" : ""}">
-          <button class="accordion-header" onclick="toggleAccordionEl('${accId}')">
-            <div class="acc-title-wrap">
-              <span class="acc-title">👤 ${escapeHtml(sess.student)} ｜ 📅 ${escapeHtml(sess.date)}</span>
-              ${sess.memo ? `<span class="acc-sub">${escapeHtml(sess.memo)}</span>` : ""}
-              <span class="acc-count">${sess.items.length}文</span>
-            </div>
-            <span class="acc-chevron">▼</span>
-          </button>
-          <div class="accordion-body">
-            <div class="session-actions">
-              <button class="btn-del-session" onclick="deleteSession('${sess.id}')">この日付の塊を削除</button>
-            </div>
-            ${sess.items.map((it, i) => renderCardHtml(it, i, { sessionId: sess.id })).join("")}
-          </div>
-        </div>
-      `;
-    }).join("");
-  }
-
-  function openImportPanel() {
-    document.getElementById("importPanel").classList.remove("hidden");
-    document.getElementById("inpStudent").focus();
-  }
-
-  function closeImportPanel() {
-    document.getElementById("importPanel").classList.add("hidden");
-  }
-
-  function parsePlainLines(raw) {
-    const lines = raw
-      .split(/\r?\n/)
-      .map(l => l.trim().replace(/^(Q?\d+[\.\)、．:\s]+|[-・*•]+\s*)/i, "").trim())
-      .filter(Boolean);
-
-    return lines.map((line, idx) => {
-      const words = line.split(/\s+/).filter(Boolean);
-      return {
-        id: "IMP_" + Date.now() + "_" + idx,
-        tag: "取り込み英文",
-        isImported: true,
-        tokens: words.map(w => ({ text: w, role: "" })),
-        slashTrans: "",
-        fullTrans: "",
-        point: "「② 指タップ色分け」モードで単語をタップすると、S / V / O / C / M の色を付けられます。"
-      };
+  function switchMode(mode) {
+    ["intro","student","manage"].forEach(m => {
+      document.getElementById("tab" + m[0].toUpperCase() + m.slice(1)).classList.toggle("active", m === mode);
+      document.getElementById("view" + m[0].toUpperCase() + m.slice(1)).classList.toggle("hidden", m !== mode);
     });
+    if (mode === "student") renderStudent();
+    if (mode === "manage") renderManage();
   }
 
-  function saveImportedSession() {
-    const student = document.getElementById("inpStudent").value.trim() || "名前未設定";
-    const date = document.getElementById("inpDate").value || new Date().toISOString().slice(0, 10);
-    const memo = document.getElementById("inpMemo").value.trim();
+  function toggleImportPanel() { document.getElementById("importPanel").classList.toggle("hidden"); }
+  function selectBrush(r, btn) { currentBrush = r; document.querySelectorAll(".pal-btn").forEach(b => b.classList.remove("selected")); btn.classList.add("selected"); }
+  function setLibFilter(lvl, btn) { libFilter = lvl; document.querySelectorAll("#viewIntro .pill-btn").forEach(b => b.classList.remove("active")); btn.classList.add("active"); renderLib(); }
+  function setStatusFilter(sf, btn) { statusFilter = sf; document.querySelectorAll("#viewStudent [data-sf]").forEach(b => b.classList.remove("active")); btn.classList.add("active"); renderHistoryAndProgress(); }
+  function setUnitFilter(u) { unitFilter = u; renderHistoryAndProgress(); }
+  function setStudentFilter(st) { studentFilter = st; renderHistoryAndProgress(); }
+  function toggleLibStep(id, key) { if (!libStates[id]) libStates[id] = { s:false, c:false, t:false }; libStates[id][key] = !libStates[id][key]; renderLib(); }
+
+  function renderLib() {
+    const wrap = document.getElementById("libraryContainer");
+    wrap.innerHTML = LIB_CATEGORIES.map((cat, idx) => {
+      const items = libFilter === "all" ? cat.items : cat.items.filter(i => i.level === libFilter);
+      if (!items.length) return "";
+      const isOpen = idx === 0 || idx === 6;
+      return `
+        <div class="accordion ${isOpen ? "open" : ""}" id="acc_${cat.id}">
+          <button class="accordion-header" onclick="document.getElementById('acc_${cat.id}').classList.toggle('open')">
+            <div><span class="acc-title">${esc(cat.title)}</span><span class="acc-sub">${esc(cat.desc)}</span><span class="acc-count">${items.length}文</span></div>
+            <span class="acc-chevron">▼</span>
+          </button>
+          <div class="accordion-body">
+            ${items.map(it => {
+              const st = libStates[it.id] || { s:false, c:false, t:false };
+              const tk = it.tokens.map(t => {
+                if (t.isSlash) return st.s ? `<span style="color:#94a3b8;margin:0 3px;">/</span>` : "";
+                return `<span class="word ${st.c && t.role ? "role-"+t.role : ""}">${esc(t.text)}</span>`;
+              }).join(" ");
+              return `
+                <div class="card" style="margin-bottom:10px;">
+                  <div style="font-size:0.75rem;font-weight:800;color:#475569;margin-bottom:6px;">${esc(it.tag)}</div>
+                  <div class="sentence-area">${tk}</div>
+                  <div class="step-controls">
+                    <button class="step-btn ${st.s?"on":""}" onclick="toggleLibStep('${it.id}','s')">1. 区切り /</button>
+                    <button class="step-btn ${st.c?"on":""}" onclick="toggleLibStep('${it.id}','c')">2. 色分け（分詞対応）</button>
+                    <button class="step-btn ${st.t?"on":""}" onclick="toggleLibStep('${it.id}','t')">3. 訳・ポイント</button>
+                  </div>
+                  ${st.s ? `<div class="info-box box-slash">${esc(it.slash)}</div>` : ""}
+                  ${st.t ? `<div class="info-box box-trans"><strong>${esc(it.trans)}</strong></div><div class="info-box box-point">💡 ${esc(it.point)}</div>` : ""}
+                </div>`;
+            }).join("")}
+          </div>
+        </div>`;
+    }).join("");
+  }
+
+  function handleJsonFile(e) {
+    const file = e.target.files[0]; if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => { document.getElementById("importTextarea").value = ev.target.result; showToast("JSONファイルを読み込みました"); };
+    reader.readAsText(file);
+  }
+
+  function runImport(mode) {
     const raw = document.getElementById("importTextarea").value.trim();
+    if (!raw) return showToast("英文またはJSONを貼ってください");
+    const defaultStudent = document.getElementById("importStudentInput").value.trim() || "共通";
+    const defaultUnit = document.getElementById("importUnitSelect").value || "その他";
 
-    if (!raw) {
-      showToast("英文またはJSONを貼り付けてください");
-      return;
-    }
-
-    let items = [];
-    let hasStepJson = false;
+    let incoming = [];
     if (raw.startsWith("[")) {
       try {
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed)) {
-          hasStepJson = true;
-          items = parsed.map((item, i) => ({
-            id: (item.id || "J") + "_" + Date.now() + "_" + i,
-            tag: item.tag || "ステップ解説",
-            tokens: Array.isArray(item.tokens) ? item.tokens : [],
-            slashTrans: item.slashTrans || "",
-            fullTrans: item.fullTrans || "",
-            point: item.point || ""
+          incoming = parsed.map((q, i) => ({
+            id: q.id || ("Q_" + Date.now() + "_" + i),
+            student: q.student || defaultStudent,
+            unit: LEGACY_UNIT_MAP[q.unit] || q.unit || defaultUnit,
+            tag: q.tag || "読解問題",
+            sentDate: q.sentDate || nowStr(),
+            eng: q.eng || "", trans: q.trans || "", point: q.point || ""
           }));
         }
-      } catch (e) {
-        items = parsePlainLines(raw);
-      }
+      } catch (e) { return showToast("JSONの形式が正しくありません"); }
     } else {
-      items = parsePlainLines(raw);
+      const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      incoming = lines.map((line, i) => ({
+        id: "IMP_" + Date.now() + "_" + i,
+        student: defaultStudent,
+        unit: defaultUnit,
+        tag: "取り込み英文",
+        sentDate: nowStr(),
+        eng: line, trans: "", point: ""
+      }));
     }
 
-    if (items.length === 0) {
-      showToast("取り込める英文が見つかりませんでした");
-      return;
+    if (!incoming.length) return showToast("取り込める問題が見つかりませんでした");
+    if (mode === "replace") { questions = incoming; progress = {}; currentIdx = 0; }
+    else {
+      const existingIds = new Set(questions.map(q => q.id));
+      incoming.forEach((it, i) => { if (existingIds.has(it.id)) it.id = "Q_" + Date.now() + "_" + i; questions.push(it); });
+      currentIdx = questions.length - incoming.length;
     }
 
-    const newSession = {
-      id: "SESS_" + Date.now(),
-      student,
-      date,
-      memo,
-      items
-    };
-    archiveSessions.unshift(newSession);
-    saveArchive();
-
+    saveAll();
     document.getElementById("importTextarea").value = "";
-    document.getElementById("inpMemo").value = "";
-    closeImportPanel();
-
-    studentFilter = "all";
-    switchTab("archive");
-    if (!hasStepJson) {
-      setMode("manual");
-    } else {
-      setMode("step");
-    }
-    showToast(`${student}さん（${date}）の${items.length}文を保存しました！`);
+    document.getElementById("importPanel").classList.add("hidden");
+    renderStudent();
+    showToast(`${incoming.length} 問を取り込みました！`);
   }
 
-  function deleteSession(sessId) {
-    if (!confirm("この日付の塊ごと削除しますか？")) return;
-    archiveSessions = archiveSessions.filter(s => s.id !== sessId);
-    saveArchive();
-    renderArchive();
-    showToast("削除しました");
+  function getProg(id) { if (!progress[id]) progress[id] = { marks:{}, slashes:{}, input:"", judged:false, status:"", answeredDate:"" }; return progress[id]; }
+  function updateQuestionUnit(qId, val) { const q = questions.find(it => it.id === qId); if (!q) return; q.unit = val; saveAll(); renderHistoryAndProgress(); showToast(`単元タグを「${val}」に設定しました`); }
+  function tapWord(qId, i) {
+    const p = getProg(qId);
+    if (currentBrush === "SLASH") p.slashes[i] ? delete p.slashes[i] : p.slashes[i] = true;
+    else if (currentBrush === "NONE") { delete p.marks[i]; delete p.slashes[i]; }
+    else if (p.marks[i] === currentBrush) delete p.marks[i];
+    else p.marks[i] = currentBrush;
+    saveAll(); renderStudentCard();
   }
 
-  function deleteItemFromSession(sessId, itemId) {
-    const sess = archiveSessions.find(s => s.id === sessId);
-    if (!sess) return;
-    sess.items = sess.items.filter(it => it.id !== itemId);
-    if (sess.items.length === 0) {
-      archiveSessions = archiveSessions.filter(s => s.id !== sessId);
+  function renderStudent() {
+    document.getElementById("stuCount").textContent = questions.length;
+    renderStatsAndUnitDropdown();
+    renderHistoryAndProgress();
+    renderStudentCard();
+  }
+
+  function renderStatsAndUnitDropdown() {
+    let ok = 0, warn = 0, ask = 0, un = 0;
+    const units = new Set(UNIT_OPTIONS);
+    questions.forEach(q => {
+      if (q.unit) units.add(q.unit);
+      const st = getProg(q.id).status;
+      if (st === "ok") ok++; else if (st === "warn") warn++; else if (st === "ask") ask++; else un++;
+    });
+    const done = ok + warn + ask;
+    const rate = done ? Math.round((ok / done) * 100) : 0;
+
+    document.getElementById("statsGrid").innerHTML = `
+      <div class="stat-box"><div class="stat-num">${rate}%</div><div class="stat-lbl">正答率（バッチリ）</div></div>
+      <div class="stat-box stat-ok"><div class="stat-num">${ok}</div><div class="stat-lbl">⭕ バッチリ</div></div>
+      <div class="stat-box stat-warn"><div class="stat-num">${warn}</div><div class="stat-lbl">🤔 怪しい</div></div>
+      <div class="stat-box stat-ask"><div class="stat-num">${ask}</div><div class="stat-lbl">🙋 質問したい</div></div>
+      <div class="stat-box stat-un"><div class="stat-num">${un}</div><div class="stat-lbl">⬜ 未実施</div></div>
+    `;
+
+    const sel = document.getElementById("unitFilterSelect");
+    const curVal = unitFilter;
+    sel.innerHTML = `<option value="all">単元タグ：すべて</option>` + Array.from(units).map(u => `<option value="${esc(u)}" ${u===curVal?"selected":""}>${esc(u)}</option>`).join("");
+  }
+
+  function renderHistoryAndProgress() {
+    const kw = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+    const filtered = questions.map((q, idx) => ({ q, idx })).filter(({ q }) => {
+      const st = getProg(q.id).status || "un";
+      if (statusFilter !== "all" && st !== statusFilter) return false;
+      if (unitFilter !== "all" && (q.unit || "その他") !== unitFilter) return false;
+      if (studentFilter !== "all" && (q.student || "共通") !== studentFilter) return false;
+      if (kw && !(`${q.eng} ${q.tag} ${q.student} ${q.unit}`.toLowerCase().includes(kw))) return false;
+      return true;
+    });
+
+    document.getElementById("progressBar").innerHTML = filtered.map(({ q, idx }) => {
+      const st = getProg(q.id).status;
+      return `<button class="p-dot ${idx===currentIdx?"current":""} ${st?"st-"+st:""}" onclick="goToQ(${idx})">${idx+1}</button>`;
+    }).join("");
+
+    const list = document.getElementById("historyList");
+    if (!filtered.length) { list.innerHTML = `<div style="text-align:center;color:#64748b;font-size:0.86rem;padding:16px;">該当する問題はありません。</div>`; return; }
+    list.innerHTML = filtered.map(({ q, idx }) => {
+      const p = getProg(q.id);
+      const pill = p.status === "ok" ? `<span class="status-pill st-ok-pill">⭕ バッチリ</span>`
+        : p.status === "warn" ? `<span class="status-pill st-warn-pill">🤔 怪しい</span>`
+        : p.status === "ask" ? `<span class="status-pill st-ask-pill">🙋 質問したい</span>`
+        : `<span class="status-pill st-un-pill">⬜ 未実施</span>`;
+      return `
+        <div class="hist-item" onclick="goToQ(${idx})">
+          <div class="hist-left">
+            <div class="hist-meta">
+              <strong style="font-size:0.78rem;">Q${idx+1}</strong>
+              <span class="student-badge">👤 ${esc(q.student || "共通")}</span>
+              <span class="tag-badge">${esc(q.unit || "その他")}</span>
+              <span class="date-badge">追加: ${esc(q.sentDate || "-")}</span>
+              ${p.answeredDate ? `<span class="date-badge">｜実施: ${esc(p.answeredDate)}</span>` : ""}
+            </div>
+            <div class="hist-eng">${esc(q.eng)}</div>
+          </div>
+          ${pill}
+        </div>`;
+    }).join("");
+  }
+
+  function goToQ(idx) { currentIdx = idx; document.getElementById("exerciseCard").classList.remove("hidden"); document.getElementById("summaryCard").classList.add("hidden"); renderStudent(); }
+
+  function renderStudentCard() {
+    const q = questions[currentIdx]; if (!q) return;
+    const p = getProg(q.id);
+    const words = (q.eng || "").split(/\s+/).filter(Boolean);
+    const unitSelectHtml = `<select class="form-select" onchange="updateQuestionUnit('${q.id}', this.value)">${UNIT_OPTIONS.map(u => `<option value="${esc(u)}" ${(q.unit||"その他")===u?"selected":""}>${esc(u)}</option>`).join("")}</select>`;
+
+    document.getElementById("exerciseCard").innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+          <strong style="font-size:0.86rem;color:#1d4ed8;">Q${currentIdx+1}/${questions.length}</strong>
+          <span class="student-badge">👤 ${esc(q.student || "共通")}</span>
+          <span class="date-badge">${esc(q.tag || "")}</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;"><span style="font-size:0.74rem;font-weight:800;color:#475569;">単元:</span>${unitSelectHtml}</div>
+      </div>
+      <div class="sentence-area">${words.map((w,i)=>`<span class="word ${p.marks[i]?"role-"+p.marks[i]:""} ${p.slashes[i]?"has-slash":""}" onclick="tapWord('${q.id}',${i})">${esc(w)}</span>`).join(" ")}</div>
+      <textarea class="trans-input" placeholder="ここに自分の日本語訳を打ってみよう..." oninput="getProg('${q.id}').input=this.value;saveAll();">${esc(p.input)}</textarea>
+      ${!p.judged ? `<button class="btn-judge" onclick="getProg('${q.id}').judged=true;saveAll();renderStudentCard();">✅ 判定してきれいな訳と比べる</button>` : `
+        <div class="info-box box-slash"><strong>あなたの訳：</strong>${esc(p.input||"（未入力）")}</div>
+        <div class="info-box box-trans"><strong>模範訳：</strong>${esc(q.trans||"（未設定）")}</div>
+        ${q.point ? `<div class="info-box box-point">💡 ${esc(q.point)}</div>` : ""}
+        <div class="eval-btns">
+          <button class="eval-btn eval-ok" onclick="evalNext('${q.id}','ok')">⭕ バッチリ！</button>
+          <button class="eval-btn eval-warn" onclick="evalNext('${q.id}','warn')">🤔 訳が怪しい</button>
+          <button class="eval-btn eval-ask" onclick="evalNext('${q.id}','ask')">🙋 質問したい</button>
+        </div>`}
+    `;
+  }
+
+  function evalNext(id, st) {
+    const p = getProg(id); p.status = st; p.answeredDate = todayDateOnly(); saveAll();
+    if (currentIdx + 1 < questions.length) { currentIdx++; renderStudent(); }
+    else {
+      renderStatsAndUnitDropdown(); renderHistoryAndProgress();
+      document.getElementById("exerciseCard").classList.add("hidden");
+      document.getElementById("summaryCard").classList.remove("hidden");
+      document.getElementById("reportText").value = questions.map((q,i) => {
+        const pr = getProg(q.id);
+        const label = pr.status==="ok"?"⭕バッチリ":pr.status==="warn"?"🤔怪しい":pr.status==="ask"?"🙋質問":"⬜未実施";
+        return `Q${i+1} [${label}] (${q.student||"共通"} / ${q.unit||"その他"}) 実施:${pr.answeredDate||"-"}\n${q.eng}\n訳: ${pr.input||""}`;
+      }).join("\n\n");
     }
-    saveArchive();
-    renderArchive();
+  }
+  function copyReport() { navigator.clipboard.writeText(document.getElementById("reportText").value).then(()=>showToast("コピーしました！")); }
+  function restartExercise() { goToQ(0); }
+
+  /* ===== モード3：問題リスト管理・編集・生徒別コピー ===== */
+  function getFilteredForManage() {
+    const sf = document.getElementById("manageStudentFilter").value || "all";
+    return questions.map((q, idx) => ({ q, idx })).filter(({ q }) => sf === "all" || (q.student || "共通") === sf);
+  }
+
+  function renderManage() {
+    const filtered = getFilteredForManage();
+    document.getElementById("manageList").innerHTML = filtered.map(({ q, idx }) => {
+      const isEditing = editingId === q.id;
+      const editHtml = isEditing ? `
+        <div class="edit-box">
+          <div class="edit-row">
+            <input id="ed_stu_${q.id}" class="form-input" value="${esc(q.student || "共通")}" placeholder="生徒名">
+            <select id="ed_unit_${q.id}" class="form-select">${UNIT_OPTIONS.map(u => `<option value="${esc(u)}" ${(q.unit||"その他")===u?"selected":""}>${esc(u)}</option>`).join("")}</select>
+          </div>
+          <div style="display:grid;gap:6px;">
+            <input id="ed_tag_${q.id}" class="form-input" value="${esc(q.tag || "")}" placeholder="メモ・出典">
+            <textarea id="ed_eng_${q.id}" class="form-textarea">${esc(q.eng)}</textarea>
+            <input id="ed_trans_${q.id}" class="form-input" value="${esc(q.trans || "")}" placeholder="模範訳">
+            <input id="ed_point_${q.id}" class="form-input" value="${esc(q.point || "")}" placeholder="解説ポイント">
+          </div>
+          <div style="display:flex;gap:8px;margin-top:8px;">
+            <button class="btn-green" style="padding:6px 14px;font-size:0.78rem;" onclick="saveEdit('${q.id}')">💾 保存</button>
+            <button class="btn-outline" style="padding:6px 12px;font-size:0.78rem;" onclick="editingId=null;renderManage();">キャンセル</button>
+          </div>
+        </div>` : "";
+
+      return `
+        <div class="hist-item" style="cursor:default;flex-direction:column;align-items:stretch;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
+            <div class="hist-left">
+              <div class="hist-meta">
+                <strong style="font-size:0.78rem;">Q${idx+1}</strong>
+                <span class="student-badge">👤 ${esc(q.student || "共通")}</span>
+                <span class="tag-badge">${esc(q.unit || "その他")}</span>
+                <span class="date-badge">追加: ${esc(q.sentDate || "-")}</span>
+                <span class="date-badge">${esc(q.tag || "")}</span>
+              </div>
+              <div class="hist-eng">${esc(q.eng)}</div>
+              ${q.trans ? `<div style="font-size:0.78rem;color:#1e40af;margin-top:2px;">訳：${esc(q.trans)}</div>` : ""}
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button class="btn-edit" onclick="editingId='${q.id}';renderManage();">✏️ 編集</button>
+              <button class="btn-danger" onclick="deleteQ(${idx})">削除</button>
+            </div>
+          </div>
+          ${editHtml}
+        </div>`;
+    }).join("") || `<div style="text-align:center;color:#64748b;font-size:0.86rem;padding:16px;">該当する問題はありません。</div>`;
+  }
+
+  function saveEdit(qId) {
+    const q = questions.find(it => it.id === qId); if (!q) return;
+    q.student = document.getElementById(`ed_stu_${qId}`).value.trim() || "共通";
+    q.unit = document.getElementById(`ed_unit_${qId}`).value || "その他";
+    q.tag = document.getElementById(`ed_tag_${qId}`).value.trim();
+    q.eng = document.getElementById(`ed_eng_${qId}`).value.trim();
+    q.trans = document.getElementById(`ed_trans_${qId}`).value.trim();
+    q.point = document.getElementById(`ed_point_${qId}`).value.trim();
+    editingId = null;
+    saveAll(); renderManage(); showToast("変更を保存しました！");
+  }
+
+  function addManagedQuestion() {
+    const student = document.getElementById("mStudent").value.trim() || "共通";
+    const unit = document.getElementById("mUnit").value || "その他";
+    const tag = document.getElementById("mTag").value.trim() || "読解問題";
+    const engRaw = document.getElementById("mEng").value.trim();
+    const trans = document.getElementById("mTrans").value.trim();
+    const point = document.getElementById("mPoint").value.trim();
+    if (!engRaw) return showToast("英文を入力してください");
+
+    const lines = engRaw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    lines.forEach((line, i) => {
+      questions.push({
+        id: "M_" + Date.now() + "_" + i,
+        student, unit, tag, sentDate: nowStr(), eng: line,
+        trans: lines.length === 1 ? trans : "",
+        point: lines.length === 1 ? point : ""
+      });
+    });
+    saveAll();
+    document.getElementById("mTag").value = "";
+    document.getElementById("mEng").value = "";
+    document.getElementById("mTrans").value = "";
+    document.getElementById("mPoint").value = "";
+    renderManage();
+    showToast(`${lines.length} 問を追加しました！`);
+  }
+
+  function deleteQ(idx) {
+    questions.splice(idx, 1);
+    if (currentIdx >= questions.length) currentIdx = Math.max(0, questions.length - 1);
+    saveAll(); renderManage();
+  }
+
+  function copyFilteredAsJson() {
+    const arr = getFilteredForManage().map(x => x.q);
+    navigator.clipboard.writeText(JSON.stringify(arr, null, 2)).then(()=>showToast(`${arr.length} 問のJSONをコピーしました！`));
+  }
+  function copyFilteredAsText() {
+    const txt = getFilteredForManage().map(({ q }, i)=>`Q${i+1}. ${q.eng}`).join("\n");
+    navigator.clipboard.writeText(txt).then(()=>showToast("英文リストをコピーしました！"));
   }
 
   init();
